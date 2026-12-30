@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রঙিন পাঠশালা — Play থেকে Class 3 | অ্যানিমেশনে খেলতে খেলতে শেখা</title>
+<meta name="description" content="রঙিন পাঠশালা: Play, Nursery ও Class 1-3 এর সব NCTB বইয়ের পাঠ রঙিন অ্যানিমেশন, খেলা, গান-শোনা ভয়েস আর কুইজে। প্রজেক্টরে ক্লাসে দেখানোর উপযোগী।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --ink:#25304d;--muted:#5b6a8c;--bg:#fff8ec;--card:#ffffff;
+ --pink:#ff5d8f;--orange:#ff9f2e;--yellow:#ffc61a;--green:#2ec27e;--blue:#3d9bff;--purple:#8b5cf6;--teal:#14b8c4;
+ --radius:26px;--shadow:0 14px 34px rgba(37,48,77,.14);
+}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;font-size:18px;line-height:1.55}
+h1,h2,h3,.display{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+section{padding:64px 0}
+.sec-tag{display:inline-block;background:#fff;border:2px dashed var(--orange);color:#c46a00;font-weight:700;padding:4px 16px;border-radius:999px;font-size:15px;margin-bottom:12px}
+.sec-title{font-size:clamp(30px,5vw,46px);font-weight:800;margin-bottom:8px}
+.sec-sub{color:var(--muted);max-width:640px;font-size:19px}
+.center{text-align:center}.center .sec-sub{margin:0 auto}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(255,248,236,.92);backdrop-filter:blur(10px);border-bottom:3px solid #ffe3ae}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Baloo Da 2";font-size:27px;font-weight:800}
+.logo-badge{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--pink),var(--orange));display:grid;place-items:center;font-size:25px;box-shadow:0 8px 18px rgba(255,93,143,.4);animation:wiggle 3.2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg) translateY(-3px)}}
+.nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{font-weight:600;padding:8px 14px;border-radius:999px;font-size:16.5px}
+.nav-links a:hover{background:#ffe9c4}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;padding:13px 26px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--pink),var(--orange));box-shadow:0 10px 22px rgba(255,120,60,.42);transition:transform .15s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn.blue{background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 10px 22px rgba(90,110,255,.4)}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid #ffd98a;box-shadow:none}
+.btn.small{padding:9px 18px;font-size:16px}
+.stars-pill{background:#fff;border:3px solid var(--yellow);border-radius:999px;padding:6px 16px;font-weight:800;font-size:17px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:56px 0 74px;background:linear-gradient(180deg,#bfe9ff 0%,#e3f6ff 45%,var(--bg) 100%);overflow:hidden}
+.sun{position:absolute;top:26px;right:5%;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,#ffe873,#ffb52e);box-shadow:0 0 0 16px rgba(255,198,26,.25),0 0 70px rgba(255,181,46,.75);animation:sunPulse 4s ease-in-out infinite}
+@keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.95;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud.c1{width:150px;height:44px;top:52px;left:-170px;animation-duration:46s}
+.cloud.c2{width:110px;height:34px;top:130px;left:-130px;animation-duration:64s;animation-delay:-30s}
+.cloud.c1::before{width:64px;height:64px;top:-30px;left:22px}.cloud.c1::after{width:46px;height:46px;top:-20px;right:20px}
+.cloud.c2::before{width:48px;height:48px;top:-22px;left:16px}.cloud.c2::after{width:34px;height:34px;top:-14px;right:14px}
+@keyframes drift{to{transform:translateX(calc(100vw + 360px))}}
+.floaty{position:absolute;font-family:"Baloo Da 2";font-weight:800;border-radius:18px;display:grid;place-items:center;color:#fff;box-shadow:var(--shadow);animation:floaty 4.5s ease-in-out infinite;user-select:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero h1{font-size:clamp(42px,7vw,72px);font-weight:800}
+.hero h1 .hl{color:var(--pink);position:relative;white-space:nowrap}
+.hero h1 .hl2{color:var(--blue)}
+.hero p.lead{font-size:clamp(19px,2.6vw,23px);color:#3d4a6b;margin:16px 0 26px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.stat{background:#fff;border-radius:20px;padding:12px 20px;box-shadow:var(--shadow);text-align:center;min-width:104px}
+.stat b{font-family:"Baloo Da 2";font-size:29px;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:15px;font-weight:600}
+.mascot-box{position:relative;text-align:center}
+.mascot{width:min(360px,82vw);animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 22px 22px rgba(37,48,77,.22))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+.speech{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px 20px;font-weight:700;font-size:19px;display:inline-block;margin-top:6px;position:relative;animation:floaty 5s ease-in-out infinite}
+.speech::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:4px}
+.rainbow{position:absolute;left:50%;bottom:-330px;transform:translateX(-50%);width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,transparent 58%,rgba(139,92,246,.35) 58.5%,rgba(139,92,246,.35) 62%,rgba(61,155,255,.35) 62.5%,rgba(61,155,255,.35) 66%,rgba(46,194,126,.35) 66.5%,rgba(46,194,126,.35) 70%,rgba(255,198,26,.4) 70.5%,rgba(255,198,26,.4) 74%,rgba(255,159,46,.4) 74.5%,rgba(255,159,46,.4) 78%,rgba(255,93,143,.4) 78.5%,rgba(255,93,143,.4) 82%,transparent 82.5%);pointer-events:none}
+
+/* ---------- class section ---------- */
+.class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:34px}
+.class-card{background:var(--card);border-radius:var(--radius);padding:24px 14px 18px;text-align:center;box-shadow:var(--shadow);border:4px solid transparent;transition:transform .18s;position:relative;overflow:hidden}
+.class-card .num{font-family:"Baloo Da 2";font-size:52px;font-weight:800;line-height:1}
+.class-card .name{font-weight:700;font-size:19px;margin-top:4px}
+.class-card .state{font-size:14.5px;font-weight:700;margin-top:6px;display:inline-block;padding:2px 12px;border-radius:999px}
+.class-card.ready{cursor:pointer}
+.class-card.ready:hover{transform:translateY(-7px) rotate(-1deg)}
+.class-card.active{border-color:var(--green)}
+.class-card .state.on{background:#d9f7e8;color:#0d7a4a}
+.class-card.soon{opacity:.62;filter:saturate(.55)}
+.class-card .state.off{background:#eef1f8;color:var(--muted)}
+.class-card .ribbon{position:absolute;top:14px;right:-34px;background:var(--green);color:#fff;font-weight:800;font-size:13px;padding:3px 40px;transform:rotate(38deg)}
+
+/* ---------- subjects ---------- */
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:36px}
+.subject{border-radius:32px;padding:30px 26px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:transform .18s;text-align:left;width:100%}
+.subject:hover{transform:translateY(-8px)}
+.subject::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.16);right:-70px;bottom:-100px}
+.subject .icon{font-size:64px;display:block;animation:floaty 4s ease-in-out infinite;width:max-content}
+.subject h3{font-size:34px;font-weight:800;margin:8px 0 4px}
+.subject p{font-size:17.5px;opacity:.95;max-width:88%}
+.subject .meta{margin-top:16px;display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:1}
+.chip{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);padding:3px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.subject .go{margin-top:18px;background:#fff;color:var(--ink);font-weight:800;padding:10px 22px;border-radius:999px;display:inline-block;font-size:17px;position:relative;z-index:1}
+.sub-bangla{background:linear-gradient(140deg,#ff5d8f,#ff8a3d)}
+.sub-english{background:linear-gradient(140deg,#3d9bff,#8b5cf6)}
+.sub-math{background:linear-gradient(140deg,#0fb5a3,#2ec27e)}
+
+/* ---------- lessons ---------- */
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 24px}
+.tab{font-size:20px;font-weight:800;padding:13px 30px;border-radius:999px;background:#fff;border:3.5px solid #e6ebf7;color:var(--muted);transition:all .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab.sel-bangla{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 10px 20px rgba(255,93,143,.4)}
+.tab.sel-english{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 20px rgba(61,155,255,.4)}
+.tab.sel-math{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 10px 20px rgba(46,194,126,.4)}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.lesson{background:#fff;border-radius:24px;padding:22px;box-shadow:var(--shadow);border-bottom:8px solid #e6ebf7;cursor:pointer;transition:transform .16s;text-align:left;width:100%}
+.lesson:hover{transform:translateY(-6px) rotate(-.6deg)}
+.lesson .emo{font-size:46px;display:block;animation:floaty 4.6s ease-in-out infinite;width:max-content}
+.lesson h3{font-size:23px;font-weight:800;margin:8px 0 3px}
+.lesson p{color:var(--muted);font-size:16px}
+.lesson .tags{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:13.5px;font-weight:700;background:#fff3da;color:#a86200;padding:2px 11px;border-radius:999px}
+.lesson.done{border-bottom-color:var(--green)}
+.lesson .done-mark{float:right;background:#d9f7e8;color:#0d7a4a;font-weight:800;border-radius:999px;padding:2px 12px;font-size:14px}
+
+/* ---------- play zone ---------- */
+.play{background:linear-gradient(180deg,#efe7ff,#fff8ec)}
+.game-card{background:#fff;border-radius:32px;box-shadow:var(--shadow);padding:30px;margin-top:26px}
+.game-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.game-head h3{font-size:29px;font-weight:800}
+.game-head p{color:var(--muted);width:100%;font-size:17px}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:13px;margin-top:22px}
+.letter{aspect-ratio:1;border-radius:22px;font-family:"Baloo Da 2";font-size:40px;font-weight:800;color:#fff;display:grid;place-items:center;box-shadow:0 8px 16px rgba(37,48,77,.18);transition:transform .13s;position:relative}
+.letter:hover{transform:translateY(-5px) rotate(-2deg) scale(1.05)}
+.letter:active{transform:scale(.92)}
+.letter.pop{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(6deg)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+.big-show{text-align:center;padding:10px 0 2px;min-height:150px}
+.big-show .glyph{font-family:"Baloo Da 2";font-size:110px;font-weight:800;line-height:1.05;display:inline-block}
+.big-show .word{font-size:34px;font-weight:800}
+.big-show .word .emo{font-size:44px}
+.bounce-in{animation:bounceIn .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bounceIn{0%{transform:scale(.3) translateY(40px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.count-stage{text-align:center;font-size:56px;letter-spacing:8px;line-height:1.35;padding:14px 6px;min-height:130px}
+.count-stage span{display:inline-block;animation:bounceIn .5s both}
+.choices{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.choice{font-family:"Baloo Da 2";font-size:36px;font-weight:800;min-width:104px;padding:14px 26px;border-radius:22px;background:#fff;border:4px solid #dbe4f7;box-shadow:var(--shadow);transition:all .14s}
+.choice:hover{transform:translateY(-4px);border-color:var(--blue)}
+.choice.right{background:#d9f7e8;border-color:var(--green);animation:pop .55s ease}
+.choice.wrong{background:#ffe1e1;border-color:#ff6b6b;animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.feedback{text-align:center;font-size:25px;font-weight:800;min-height:40px;margin-top:16px}
+.sum-line{text-align:center;font-family:"Baloo Da 2";font-size:clamp(44px,8vw,72px);font-weight:800}
+.sum-visual{text-align:center;font-size:44px;letter-spacing:6px;line-height:1.4}
+.game-tools{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+
+/* ---------- quiz ---------- */
+.quiz-box{background:linear-gradient(140deg,#25304d,#3d4a7a);color:#fff;border-radius:32px;padding:34px;box-shadow:var(--shadow);margin-top:26px;position:relative;overflow:hidden}
+.quiz-box .q{font-size:clamp(26px,4.5vw,38px);font-weight:800;font-family:"Baloo Da 2";text-align:center;margin:8px 0 24px}
+.quiz-box .choice{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.quiz-box .choice.right{background:#2ec27e;border-color:#2ec27e}
+.quiz-box .choice.wrong{background:#ff6b6b;border-color:#ff6b6b}
+.progress{height:16px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange));border-radius:999px;transition:width .45s ease}
+.quiz-meta{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+
+/* ---------- features / teacher ---------- */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+.feat{background:#fff;border-radius:26px;padding:26px 22px;box-shadow:var(--shadow)}
+.feat .emo{font-size:48px;display:block;animation:floaty 4.4s ease-in-out infinite;width:max-content}
+.feat h3{font-size:23px;font-weight:800;margin:8px 0 4px}
+.feat p{color:var(--muted);font-size:16.5px}
+.teacher{background:linear-gradient(140deg,#0d7a4a,#14b8c4);color:#fff;border-radius:36px;padding:40px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.teacher h2{font-size:clamp(28px,4.5vw,40px);font-weight:800}
+.teacher ul{list-style:none;margin-top:14px;font-size:19px;font-weight:600}
+.teacher li{padding:5px 0}
+.teacher .screen{background:#10233f;border-radius:20px;padding:14px;box-shadow:0 18px 34px rgba(0,0,0,.3);transform:rotate(1.5deg)}
+.teacher .screen-in{background:linear-gradient(180deg,#bfe9ff,#fff8ec);border-radius:12px;padding:26px 18px;text-align:center;color:var(--ink)}
+.teacher .screen-in .big{font-family:"Baloo Da 2";font-size:64px;font-weight:800;line-height:1.1}
+footer{background:#25304d;color:#c9d4f2;padding:44px 0 34px;text-align:center}
+footer .logo{justify-content:center;color:#fff}
+footer p{margin-top:10px;font-size:16px}
+
+/* ---------- modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(24,32,58,.66);backdrop-filter:blur(4px);z-index:100;display:none;place-items:center;padding:16px}
+.modal-bg.open{display:grid}
+.modal{background:#fff;border-radius:32px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:34px;position:relative;animation:bounceIn .45s cubic-bezier(.2,1.5,.4,1)}
+.modal .close{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;background:#ffe1e1;font-size:22px;font-weight:800}
+.modal .emo-big{font-size:84px;text-align:center;display:block;animation:bob 3s ease-in-out infinite}
+.modal h3{font-size:34px;font-weight:800;text-align:center}
+.modal .steps{margin:18px 0;display:grid;gap:12px}
+.modal .step{display:flex;gap:14px;background:#fff8ec;border:2.5px dashed #ffd98a;border-radius:18px;padding:14px 16px;font-size:19px;font-weight:600;align-items:flex-start}
+.modal .step b.n{background:var(--orange);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-family:"Baloo Da 2"}
+.modal .practice{background:#eaf4ff;border-radius:18px;padding:16px;text-align:center;font-size:21px;font-weight:800}
+
+/* confetti */
+.confetti{position:fixed;top:-16px;z-index:200;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:#25304d;color:#fff;font-weight:700;font-size:18px;padding:14px 28px;border-radius:999px;z-index:150;transition:transform .35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* projector mode: bigger everything, calmer background */
+body.projector{font-size:23px;background:#fffdf6}
+body.projector .hero p.lead{font-size:28px}
+body.projector .lesson p,body.projector .feat p{font-size:20px}
+body.projector .letter{font-size:52px}
+body.projector .big-show .glyph{font-size:150px}
+body.projector .count-stage{font-size:74px}
+body.projector section{padding:44px 0}
+body.projector .nav-links{display:none}
+
+@media(max-width:860px){
+ .hero-grid{grid-template-columns:1fr;text-align:center}
+ .hero p.lead{margin-inline:auto}.hero-cta,.hero-stats{justify-content:center}
+ .teacher{grid-template-columns:1fr;padding:28px}
+ .nav-links{display:none}
+ .sun{width:70px;height:70px}
+ .floaty{display:none}
+ section{padding:46px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto}
+}
+
+/* ---------- রঙিন পাঠশালা extra ---------- */
+.subject .go{cursor:pointer}
+.tab.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.note-card{background:#fff;border:3px dashed #ffc61a;border-radius:26px;padding:24px 26px;box-shadow:var(--shadow);margin-top:22px;font-size:18px}
+.scene{position:relative;height:190px;border-radius:24px;overflow:hidden;margin-bottom:18px;background:linear-gradient(180deg,#bfe9ff,#e8fbff 60%,#d9f7e8)}
+.scene .ground{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,#8ee6b8,#4cc98a);border-radius:50% 50% 0 0/100% 100% 0 0}
+.scene .hero-emo{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:96px;animation:sceneBounce 1.6s ease-in-out infinite;filter:drop-shadow(0 12px 12px rgba(37,48,77,.25))}
+@keyframes sceneBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-22px)}}
+.scene .side{position:absolute;font-size:52px;animation:floaty 3.6s ease-in-out infinite}
+.scene .side.s1{left:9%;bottom:38px}.scene .side.s2{right:9%;bottom:44px;animation-delay:-1.2s}
+.scene .side.s3{left:20%;top:16px;font-size:38px;animation-delay:-2s}.scene .side.s4{right:20%;top:12px;font-size:38px;animation-delay:-.6s}
+.scene .scene-sun{position:absolute;top:14px;right:16px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#ffe873,#ffb52e);animation:sunPulse 3.4s ease-in-out infinite}
+.modal .step.reading{background:#ffe9c4;border-color:var(--orange);transform:scale(1.02)}
+.modal-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.shape-stage{text-align:center;font-size:110px;min-height:150px;line-height:1.25}
+.shape-stage span{display:inline-block;animation:bounceIn .55s cubic-bezier(.2,1.6,.4,1)}
+.class-card .books-n{font-size:14px;color:var(--muted);font-weight:700;margin-top:6px}
+body.projector .lesson h3{font-size:27px}
+body.projector .modal h3{font-size:42px}
+body.projector .modal .step{font-size:24px}
+body.projector .scene{height:240px}
+body.projector .scene .hero-emo{font-size:128px}
+
+.word-zone{margin-top:6px;background:#f3efff;border:3px dashed #b79cff;border-radius:20px;padding:16px}
+.wz-title{font-weight:800;font-size:20px;text-align:center;margin-bottom:12px;color:#5b21b6}
+.word-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:11px;margin-bottom:12px}
+.word-chip{background:#fff;border:3px solid #e3d7ff;border-radius:18px;padding:13px 8px;text-align:center;transition:transform .13s;position:relative}
+.word-chip:hover{transform:translateY(-4px) scale(1.03);border-color:var(--purple)}
+.word-chip:active{transform:scale(.95)}
+.wc-emo{font-size:40px;display:block}
+.wc-word{font-family:"Baloo Da 2";font-size:25px;font-weight:800;display:block;line-height:1.2}
+.wc-mean{font-size:14.5px;color:var(--muted);font-weight:600;display:block}
+.wc-spk{font-size:17px}
+.sentence-line{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:#fff;border:3px solid #ffe3ae;border-radius:16px;padding:13px 17px;font-size:21px;font-weight:700;text-align:left;margin-top:9px;transition:transform .13s}
+.sentence-line:hover{transform:translateY(-2px);border-color:var(--orange)}
+.sentence-line:active{transform:scale(.98)}
+.speaking{outline:4px solid var(--yellow);outline-offset:2px;animation:pop .55s ease;background:#fff7dd!important}
+body.projector .wc-word{font-size:32px}
+body.projector .sentence-line{font-size:27px}
+body.projector .wz-title{font-size:25px}
+
+/* crayon draw-on letter stage (original, paper texture) */
+.draw-stage{position:relative;max-width:520px;margin:0 auto;border-radius:22px;padding:22px 10px 14px;overflow:hidden;
+ background:
+  repeating-linear-gradient(0deg,rgba(180,150,90,.07) 0 2px,transparent 2px 26px),
+  repeating-linear-gradient(90deg,rgba(180,150,90,.05) 0 2px,transparent 2px 26px),
+  linear-gradient(180deg,#fffdf4,#fff6df);
+ border:3px solid #f0dcb0;box-shadow:inset 0 0 40px rgba(200,160,80,.18)}
+.draw-letter{font-family:"Baloo Da 2";font-size:150px;font-weight:800;line-height:1.15;display:inline-block;
+ clip-path:inset(0 100% 0 0);animation:drawSweep 1.25s cubic-bezier(.4,.1,.6,1) forwards}
+@keyframes drawSweep{0%{clip-path:inset(0 100% 0 0)}55%{clip-path:inset(0 38% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.draw-crayon{position:absolute;top:34%;left:4%;font-size:56px;transform:rotate(24deg);pointer-events:none;
+ animation:crayonMove 1.25s cubic-bezier(.4,.1,.6,1) forwards;filter:drop-shadow(0 6px 6px rgba(37,48,77,.3))}
+@keyframes crayonMove{0%{left:4%;top:52%}25%{left:30%;top:26%}55%{left:58%;top:48%}80%{left:78%;top:30%}100%{left:88%;top:44%;opacity:0}}
+.draw-word{opacity:0;transform:translateY(14px) scale(.9);transition:all .45s cubic-bezier(.2,1.6,.4,1)}
+.draw-word.show{opacity:1;transform:none}
+.draw-scene{font-size:44px;letter-spacing:10px;opacity:0;transition:opacity .5s .1s}
+.draw-scene.show{opacity:1}
+body.projector .draw-letter{font-size:210px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top"><span class="logo-badge">🌈</span> রঙিন পাঠশালা</a>
+  <nav class="nav-links">
+   <a href="#classes">শ্রেণি</a><a href="#books">বই</a><a href="#lessons">পাঠ</a>
+   <a href="#play">খেলাঘর</a><a href="#quiz">কুইজ</a><a href="#teacher">শিক্ষক</a>
+  </nav>
+  <span class="stars-pill" title="তোমার জমানো তারা">⭐ <span id="starCount">০</span></span>
+ </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+ <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="rainbow"></div>
+ <div class="floaty" style="left:4%;top:16%;width:74px;height:74px;font-size:42px;background:var(--pink)">অ</div>
+ <div class="floaty" style="left:9%;bottom:14%;width:64px;height:64px;font-size:36px;background:var(--blue);animation-delay:-1.4s">A</div>
+ <div class="floaty" style="right:6%;bottom:20%;width:70px;height:70px;font-size:40px;background:var(--green);animation-delay:-2.6s">৫</div>
+ <div class="floaty" style="right:14%;top:38%;width:56px;height:56px;font-size:30px;background:var(--purple);animation-delay:-.8s">+</div>
+ <div class="wrap hero-grid">
+  <div>
+   <span class="sec-tag">🎈 Play থেকে Class 3 · NCTB বই অনুযায়ী</span>
+   <h1>খেলতে খেলতে<br><span class="hl">রঙিন</span> <span class="hl2">পাঠশালায়</span> শিখি!</h1>
+   <p class="lead">Play, Nursery আর Class 1, 2, 3 — সব NCTB বইয়ের প্রতিটি পাঠ এখানে রঙিন অ্যানিমেশন, মজার খেলা আর কুইজে সাজানো। বইয়ের পড়াই, শুধু চোখে দেখে, শুনে আর হাতে-কলমে করে শেখা।</p>
+   <div class="hero-cta">
+    <button class="btn" id="welcomeBtn" type="button">🔊 স্বাগতম শোনো</button>
+    <a class="btn blue" href="#classes">▶️ ক্লাস বেছে শুরু করো</a>
+    <button class="btn ghost" id="projectorBtn" type="button">🖥️ প্রজেক্টর মোড</button>
+   </div>
+   <div class="hero-stats">
+    <div class="stat"><b style="color:var(--pink)" id="statClasses">৫</b><span>টি শ্রেণি</span></div>
+    <div class="stat"><b style="color:var(--blue)" id="statBooks">–</b><span>টি বই</span></div>
+    <div class="stat"><b style="color:var(--green)" id="statLessons">–</b><span>টি পাঠ</span></div>
+    <div class="stat"><b style="color:var(--orange)">৬</b><span>টি খেলা</span></div>
+   </div>
+  </div>
+  <div class="mascot-box">
+   <svg class="mascot" viewBox="0 0 300 300" role="img" aria-label="প্যাঁচা বন্ধু">
+    <ellipse cx="150" cy="272" rx="86" ry="16" fill="rgba(37,48,77,.16)"/>
+    <path d="M62 96 Q40 40 92 58 Q74 78 78 100Z" fill="#8b5cf6"/>
+    <path d="M238 96 Q260 40 208 58 Q226 78 222 100Z" fill="#8b5cf6"/>
+    <ellipse cx="150" cy="168" rx="96" ry="104" fill="#a78bfa"/>
+    <ellipse cx="150" cy="196" rx="62" ry="70" fill="#ede9ff"/>
+    <path d="M58 160 Q22 196 52 238 Q78 214 76 176Z" fill="#8b5cf6"/>
+    <path d="M242 160 Q278 196 248 238 Q222 214 224 176Z" fill="#8b5cf6"/>
+    <circle cx="112" cy="128" r="34" fill="#fff"/><circle cx="188" cy="128" r="34" fill="#fff"/>
+    <circle cx="112" cy="132" r="16" fill="#25304d"/><circle cx="188" cy="132" r="16" fill="#25304d"/>
+    <circle cx="118" cy="125" r="6" fill="#fff"/><circle cx="194" cy="125" r="6" fill="#fff"/>
+    <path d="M136 156 L164 156 L150 176Z" fill="#ff9f2e"/>
+    <circle cx="82" cy="162" r="13" fill="#ffb3c9"/><circle cx="218" cy="162" r="13" fill="#ffb3c9"/>
+    <path d="M96 66 Q150 30 204 66 L196 40 Q150 14 104 40Z" fill="#25304d"/>
+    <rect x="188" y="34" width="8" height="34" rx="4" fill="#ffc61a"/>
+    <circle cx="192" cy="74" r="9" fill="#ffc61a"/>
+    <g>
+     <rect x="96" y="216" width="108" height="52" rx="8" fill="#ff5d8f"/>
+     <rect x="104" y="222" width="92" height="40" rx="5" fill="#fff"/>
+     <line x1="150" y1="222" x2="150" y2="262" stroke="#ffd3e2" stroke-width="5"/>
+     <text x="118" y="252" font-size="26" font-weight="800" fill="#ff5d8f" font-family="sans-serif">অ</text>
+     <text x="162" y="252" font-size="24" font-weight="800" fill="#3d9bff" font-family="sans-serif">A৫</text>
+    </g>
+    <path d="M118 272 q10 12 22 0 M160 272 q10 12 22 0" stroke="#ff9f2e" stroke-width="8" fill="none" stroke-linecap="round"/>
+   </svg>
+   <br><span class="speech">হ্যালো বন্ধু! 👋 আমি প্যাঁচা স্যার,<br>রঙিন পাঠশালায় স্বাগতম!</span>
+  </div>
+ </div>
+</div>
+
+<!-- ================= CLASSES ================= -->
+<section id="classes">
+ <div class="wrap">
+  <div class="center">
+   <span class="sec-tag">🏫 শ্রেণি বেছে নাও</span>
+   <h2 class="sec-title">কোন ক্লাসে পড়ো তুমি?</h2>
+   <p class="sec-sub">Play থেকে Class 3 — যেকোনো ক্লাসে চাপ দিলেই সেই ক্লাসের সব বই আর পাঠ নিচে খুলে যাবে।</p>
+  </div>
+  <div class="class-grid" id="classGrid"></div>
+  <div class="center" style="margin-top:22px">
+   <button class="btn blue" id="classIntroBtn" type="button">🔊 এই ক্লাসের পরিচিতি শোনো</button>
+  </div>
+ </div>
+</section>
+
+<!-- ================= BOOKS ================= -->
+<section id="books" style="padding-top:10px">
+ <div class="wrap">
+  <span class="sec-tag" id="booksTag">📖 বই</span>
+  <h2 class="sec-title" id="booksTitle">বই বেছে নাও</h2>
+  <p class="sec-sub">বইয়ে চাপ দিলেই বইয়ের সব পাঠ প্রথম থেকে শেষ পর্যন্ত (A to Z) খুলে যাবে।</p>
+  <div class="subject-grid" id="bookGrid"></div>
+  <div class="note-card" id="faithNote" style="display:none">
+   🕊️ <b>মনে রেখো:</b> তৃতীয় শ্রেণিতে ধর্ম বই যার যার নিজের ধর্মের — ইসলাম শিক্ষা ও হিন্দুধর্ম শিক্ষার পাশাপাশি
+   <b>বৌদ্ধধর্ম শিক্ষা</b> ও <b>খ্রিষ্টধর্ম শিক্ষা</b> বইও আছে বৌদ্ধ ও খ্রিষ্টান শিক্ষার্থীদের জন্য।
+  </div>
+ </div>
+</section>
+
+<!-- ================= LESSONS ================= -->
+<section id="lessons" style="padding-top:10px">
+ <div class="wrap">
+  <span class="sec-tag">🎬 অ্যানিমেশন পাঠ</span>
+  <h2 class="sec-title" id="lessonsTitle">পাঠ খোলো, দেখে শেখো</h2>
+  <p class="sec-sub">প্রতিটি পাঠে অ্যানিমেশন দৃশ্য, সহজ ধাপ আর অনুশীলনী। পাঠ শেষ করে ⭐ তারা জমাও!</p>
+  <div class="tabs" id="bookTabs"></div>
+  <div class="lesson-grid" id="lessonGrid"></div>
+ </div>
+</section>
+
+<!-- ================= PLAY ZONE ================= -->
+<section class="play" id="play">
+ <div class="wrap">
+  <div class="center">
+   <span class="sec-tag">🎮 খেলাঘর</span>
+   <h2 class="sec-title">খেলতে খেলতে শিখি</h2>
+   <p class="sec-sub">বর্ণে চাপ দিলেই শোনা যাবে, গুনে-যোগ-বিয়োগ করে তারা জমাও।</p>
+  </div>
+
+  <div class="game-card">
+   <div class="game-head"><h3>🅰️ বাংলা বর্ণমালা</h3><p>বর্ণে চাপ দাও — বড় হয়ে দেখা দেবে আর শোনা যাবে!</p></div>
+   <div class="big-show" id="bnShow"><div class="word">👆 যেকোনো বর্ণে চাপ দাও</div></div>
+   <div class="letter-grid" id="bnGrid"></div>
+  </div>
+
+  <div class="game-card">
+   <div class="game-head"><h3>🔤 English Alphabet</h3><p>Tap a letter — see it big and hear it!</p></div>
+   <div class="big-show" id="enShow"><div class="word">👆 Tap any letter</div></div>
+   <div class="letter-grid" id="enGrid"></div>
+  </div>
+
+  <div class="game-card">
+   <div class="game-head"><h3>🍎 গণনা খেলা</h3><p>ছবিগুলো গুনে বলো তো — মোট কয়টি?</p></div>
+   <div class="count-stage" id="countStage"></div>
+   <div class="choices" id="countChoices"></div>
+   <div class="feedback" id="countFb"></div>
+   <div class="game-tools"><button class="btn small blue" id="countNew" type="button">🔄 নতুন প্রশ্ন</button></div>
+  </div>
+
+  <div class="game-card">
+   <div class="game-head"><h3>➕ যোগ খেলা</h3><p>ছবি গুনে যোগফল বের করো।</p></div>
+   <div class="sum-line" id="addLine"></div>
+   <div class="sum-visual" id="addVisual"></div>
+   <div class="choices" id="addChoices"></div>
+   <div class="feedback" id="addFb"></div>
+   <div class="game-tools"><button class="btn small blue" id="addNew" type="button">🔄 নতুন যোগ</button></div>
+  </div>
+
+  <div class="game-card">
+   <div class="game-head"><h3>➖ বিয়োগ খেলা</h3><p>কয়েকটি চলে গেলে কয়টি থাকে?</p></div>
+   <div class="sum-line" id="subLine"></div>
+   <div class="sum-visual" id="subVisual"></div>
+   <div class="choices" id="subChoices"></div>
+   <div class="feedback" id="subFb"></div>
+   <div class="game-tools"><button class="btn small blue" id="subNew" type="button">🔄 নতুন বিয়োগ</button></div>
+  </div>
+
+  <div class="game-card">
+   <div class="game-head"><h3>🔺 আকার ও রং খেলা</h3><p>শুনে-দেখে ঠিক আকার বা রংটি বেছে নাও।</p></div>
+   <div class="shape-stage" id="shapeStage"></div>
+   <div class="feedback" id="shapeQ" style="margin-top:0"></div>
+   <div class="choices" id="shapeChoices"></div>
+   <div class="feedback" id="shapeFb"></div>
+   <div class="game-tools"><button class="btn small blue" id="shapeNew" type="button">🔄 নতুন প্রশ্ন</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+ <div class="wrap">
+  <div class="center">
+   <span class="sec-tag">🏆 কুইজ</span>
+   <h2 class="sec-title" id="quizTitle">১০ প্রশ্নের কুইজ</h2>
+   <p class="sec-sub">তোমার ক্লাস অনুযায়ী প্রশ্ন। প্রতিটি ঠিক উত্তরে ⭐ তারা!</p>
+  </div>
+  <div class="quiz-box">
+   <div class="quiz-meta"><span id="quizStep">প্রশ্ন ১ / ১০</span><span>⭐ <span id="quizScore">০</span></span></div>
+   <div class="progress"><i id="quizBar"></i></div>
+   <div class="q" id="quizQ"></div>
+   <div class="choices" id="quizChoices"></div>
+   <div class="feedback" id="quizFb"></div>
+   <div class="game-tools"><button class="btn small" id="quizRestart" type="button">🔄 আবার খেলো</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= TEACHER ================= -->
+<section id="teacher" style="padding-top:10px">
+ <div class="wrap">
+  <div class="teacher">
+   <div>
+    <span class="sec-tag">👩‍🏫 শিক্ষকের জন্য</span>
+    <h2 class="sec-title" style="font-size:34px">প্রজেক্টরে ক্লাসে দেখান</h2>
+    <p style="color:var(--muted);font-size:18px">স্যার, প্রজেক্টর মোড চালু করলে অক্ষর আর বোতাম অনেক বড় হয়ে যাবে — পেছনের বেঞ্চ থেকেও সবাই দেখতে পাবে। পুরো পর্দা করে নিলে আরও ভালো লাগবে।</p>
+    <div class="hero-cta" style="margin-top:18px">
+     <button class="btn" id="projectorBtn2" type="button">🖥️ প্রজেক্টর মোড</button>
+     <button class="btn blue" id="fsBtn" type="button">⛶ পুরো পর্দা</button>
+    </div>
+   </div>
+   <div class="feat-grid" style="margin-top:0">
+    <div class="feat"><span class="emo">📚</span><h3>NCTB বই অনুযায়ী</h3><p>Play থেকে Class 3 — প্রতিটি বইয়ের সব পাঠ বইয়ের ক্রমেই সাজানো।</p></div>
+    <div class="feat"><span class="emo">🔊</span><h3>শুনে শেখা</h3><p>বর্ণ আর প্রশংসা শোনা যাবে; পাঠের ধাপও শুনে নেওয়া যায়।</p></div>
+    <div class="feat"><span class="emo">⭐</span><h3>তারা জমানো</h3><p>পাঠ শেষ আর ঠিক উত্তরে তারা — বাচ্চাদের উৎসাহ বাড়ে।</p></div>
+    <div class="feat"><span class="emo">📱</span><h3>মোবাইলেও চলে</h3><p>ফোন, ট্যাব বা কম্পিউটার — সব পর্দাতেই সুন্দর দেখায়।</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="logo" style="justify-content:center"><span class="logo-badge">🌈</span> রঙিন পাঠশালা</div>
+  <p style="margin-top:10px">Play থেকে Class 3 · NCTB বইয়ের পাঠ অ্যানিমেশন, খেলা আর কুইজে</p>
+  <p>খেলতে খেলতে শেখা, হাসতে হাসতে বড় হওয়া 🎈</p>
+ </div>
+</footer>
+
+<!-- ================= LESSON MODAL ================= -->
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+ <div class="modal">
+  <button class="close" id="modalClose" type="button" aria-label="বন্ধ করো">✕</button>
+  <div class="scene" id="mScene"></div>
+  <div class="center" style="color:var(--muted);font-weight:700" id="mSub"></div>
+  <h3 id="mTitle"></h3>
+  <div class="steps" id="mSteps"></div>
+  <div class="practice" id="mPractice"></div>
+  <div class="modal-actions">
+   <button class="btn blue" id="mListen" type="button">🔊 শুনে শেখো</button>
+   <button class="btn" id="mDone" type="button">⭐ পাঠ শেষ, তারা নাও</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const CLASSES=[{"id": "play", "label": "প্লে", "en": "Play", "emoji": "🧸", "color": "#ff5d8f", "age": "বয়স ৪+", "books": [{"name": "গল্পের বই", "icon": "📖", "color": "#ff5d8f", "kind": "story", "desc": "ছবি দেখে গল্প শুনি আর বলি", "lessons": [{"t": "গল্প শুনি", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["বই", "📚", "পড়ার জিনিস"], ["নদী", "🏞️", "পানি বয়ে যায়"]], "s": ["ছবিতে গল্প দেখা যাচ্ছে।", "আজ আমরা গল্প নিয়ে মজার গল্প শুনবো।"]}, {"t": "ছবি দেখে বলি", "w": [["বল", "💪", "ধাক্কা বা টান"], ["ধাক্কা", "👋", "ঠেলা"], ["বাবা", "👨", "যত্ন নেন"], ["বিড়াল", "🐱", "মিউ মিউ করে"]], "s": ["বল আর ধাক্কা আমাদের খুব প্রিয়।", "আজ আমরা বল নিয়ে মজার গল্প শুনবো।"]}, {"t": "পশুপাখির গল্প", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["কলা", "🍌", "হলুদ ফল"], ["গাছ", "🌳", "ছায়া দেয়"]], "s": ["গল্প শুনে আমরা কলা শিখলাম।", "গল্প আর চরিত্র আমাদের খুব প্রিয়।"]}, {"t": "ফুল-ফলের গল্প", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["সিংহ", "🦁", "বনের রাজা"], ["রেলগাড়ি", "🚂", "লাইনে চলে"]], "s": ["আজ আমরা গল্প নিয়ে মজার গল্প শুনবো।", "গল্প আর চরিত্র আমাদের খুব প্রিয়।"]}, {"t": "পরিবারের গল্প", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["বন্ধু", "🧑‍🤝‍🧑", "সাথি"], ["সূর্য", "☀️", "আলো দেয়"]], "s": ["গল্প আর চরিত্র আমাদের খুব প্রিয়।", "গল্প শুনে আমরা বন্ধু শিখলাম।"]}, {"t": "বন্ধুর গল্প", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["কলা", "🍌", "হলুদ ফল"], ["গাছ", "🌳", "ছায়া দেয়"]], "s": ["গল্প শুনে আমরা কলা শিখলাম।", "ছবিতে গল্প দেখা যাচ্ছে।"]}, {"t": "প্রকৃতির গল্প", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["খেলা", "⚽", "মজার কাজ"], ["হাতি", "🐘", "বড় প্রাণী"]], "s": ["গল্প আর চরিত্র আমাদের খুব প্রিয়।", "ছবিতে গল্প দেখা যাচ্ছে।"]}, {"t": "নিজের গল্প বলি", "w": [["বল", "💪", "ধাক্কা বা টান"], ["ধাক্কা", "👋", "ঠেলা"], ["প্রজাপতি", "🦋", "রঙিন পাখা"], ["কলা", "🍌", "হলুদ ফল"]], "s": ["গল্প শুনে আমরা প্রজাপতি শিখলাম।", "ছবিতে বল দেখা যাচ্ছে।"]}]}, {"name": "এসো আঁকিবুঁকি করি", "icon": "🎨", "color": "#ff9f2e", "kind": "draw", "desc": "রং আর দাগ দিয়ে মজার ছবি আঁকি", "lessons": [{"t": "দাগ টানি", "w": [["প্রজাপতি", "🦋", "রঙিন"], ["তুলি", "🖌️", "রং লাগানোর"], ["বাড়ি", "🏠", "থাকার জায়গা"], ["হলুদ", "🟡", "রঙের নাম"]], "s": ["আমার ছবিতে প্রজাপতি আর তুলি আছে।", "প্রজাপতি দিয়ে সুন্দর ছবি হয়।"]}, {"t": "গোল আঁকি", "w": [["রং", "🎨", "লাল নীল হলুদ"], ["সূর্য", "☀️", "গোল আর হলুদ"], ["সবুজ", "🟢", "রঙের নাম"], ["চাঁদ", "🌙", "রাতের"]], "s": ["রং দিয়ে সুন্দর ছবি হয়।", "আমার ছবিতে রং আর সূর্য আছে।"]}, {"t": "রং চিনি", "w": [["লাল", "🔴", "রঙের নাম"], ["নীল", "🔵", "রঙের নাম"], ["সবুজ", "🟢", "রঙের নাম"], ["হলুদ", "🟡", "রঙের নাম"]], "s": ["লাল দিয়ে সুন্দর ছবি হয়।", "আমার ছবিতে লাল আর নীল আছে।"]}, {"t": "ফুল আঁকি", "w": [["হাত", "✋", "আঙুলসহ"], ["প্রজাপতি", "🦋", "রঙিন"], ["তুলি", "🖌️", "রং লাগানোর"], ["বাড়ি", "🏠", "থাকার জায়গা"]], "s": ["আমি হাত আঁকতে পারি।", "হাত দিয়ে সুন্দর ছবি হয়।"]}, {"t": "বাড়ি আঁকি", "w": [["মেঘ", "☁️", "আকাশে ভাসে"], ["দাগ", "➖", "রেখা"], ["পাখি", "🐦", "উড়ে"], ["চোখ", "👁️", "দেখার"]], "s": ["মেঘ দিয়ে সুন্দর ছবি হয়।", "আমার ছবিতে মেঘ আর দাগ আছে।"]}, {"t": "সূর্য আঁকি", "w": [["সূর্য", "☀️", "আলো ও তাপ"], ["ছায়া", "👤", "আলোর আড়াল"], ["পেনসিল", "✏️", "লেখার"], ["গাছ", "🌳", "সবুজ"]], "s": ["সূর্য দিয়ে সুন্দর ছবি হয়।", "আমার ছবিতে সূর্য আর ছায়া আছে।"]}, {"t": "মাছ আঁকি", "w": [["মুখ", "😊", "হাসিমুখ"], ["ঘুড়ি", "🪁", "আকাশে ওড়ে"], ["পেনসিল", "✏️", "লেখার"], ["গাছ", "🌳", "সবুজ"]], "s": ["আমার ছবিতে মুখ আর ঘুড়ি আছে।", "রং দিয়ে মুখ সাজাই।"]}, {"t": "নিজের ছবি আঁকি", "w": [["দাগ", "➖", "রেখা"], ["পাখি", "🐦", "উড়ে"], ["চোখ", "👁️", "দেখার"], ["বল", "⚽", "খেলার"]], "s": ["আমি দাগ আঁকতে পারি।", "দাগ দিয়ে সুন্দর ছবি হয়।"]}]}]}, {"id": "nursery", "label": "নার্সারি", "en": "Nursery", "emoji": "🎈", "color": "#8b5cf6", "age": "বয়স ৫+", "books": [{"name": "আমার বই", "icon": "🌈", "color": "#8b5cf6", "kind": "general", "desc": "ছবি, ছড়া, রং, আকার আর সংখ্যা চিনি", "lessons": [{"t": "আমার পরিচয়", "w": [["নাম", "🏷️", "পরিচয়ের শব্দ"], ["ঠিকানা", "🏠", "বাড়ির জায়গা"], ["সূর্য", "☀️", "আলো"], ["বাবা", "👨", "যত্নের"]], "s": ["দেখো, এটা নাম।", "নাম আর ঠিকানা আমার প্রিয়।"]}, {"t": "আমার পরিবার", "w": [["মা", "👩", "জননী"], ["বাবা", "👨", "পিতা"], ["ভাই", "👦", "সহোদর"], ["বোন", "👧", "সহোদরা"]], "s": ["আমি মা চিনি।", "মা আর বাবা আমার প্রিয়।"]}, {"t": "রং চিনি", "w": [["লাল", "🔴", "রঙের নাম"], ["নীল", "🔵", "রঙের নাম"], ["সবুজ", "🟢", "রঙের নাম"], ["হলুদ", "🟡", "রঙের নাম"]], "s": ["লাল আর নীল আমার প্রিয়।", "আজ আমরা লাল শিখবো।"]}, {"t": "আকার চিনি", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["বন্ধু", "🧑‍🤝‍🧑", "সাথি"], ["বর্ণ", "🔡", "অ আ ক খ"]], "s": ["আমি কারচিহ্ন চিনি।", "কারচিহ্ন আর শব্দ আমার প্রিয়।"]}, {"t": "সংখ্যা চিনি ১-১০", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["কলম", "🖊️", "লেখার"], ["ফুল", "🌸", "সুন্দর"]], "s": ["দেখো, এটা সংখ্যা।", "সংখ্যা আর গণনা আমার প্রিয়।"]}, {"t": "বর্ণ চিনি", "w": [["ছাগল", "🐐", "প্রাণী"], ["চাঁদ", "🌙", "রাতে"], ["পরিবার", "👨‍👩‍👧", "মা বাবা সবাই"], ["সংখ্যা", "🔢", "গণনার"]], "s": ["ছাগল আর চাঁদ আমার প্রিয়।", "আমি ছাগল চিনি।"]}, {"t": "পশুপাখি", "w": [["পাখি", "🐦", "উড়ে"], ["নৌকা", "⛵", "পানিতে"], ["মা", "👩", "আদরের"], ["কলম", "🖊️", "লেখার"]], "s": ["দেখো, এটা পাখি।", "আমি পাখি চিনি।"]}, {"t": "ফুল ও ফল", "w": [["রং", "🎨", "লাল নীল"], ["ফল", "🍎", "খাবার"], ["সাইকেল", "🚲", "দুই চাকা"], ["বাড়ি", "🏠", "থাকার"]], "s": ["দেখো, এটা রং।", "আমি রং চিনি।"]}, {"t": "যানবাহন", "w": [["বাস", "🚌", "বড় যান"], ["রিকশা", "🛺", "তিন চাকা"], ["নৌকা", "⛵", "পানিতে চলে"], ["ছাগল", "🐐", "প্রাণী"]], "s": ["দেখো, এটা বাস।", "আমি বাস চিনি।"]}, {"t": "ছড়া বলি", "w": [["বল", "💪", "ধাক্কা বা টান"], ["ধাক্কা", "👋", "ঠেলা"], ["গান", "🎶", "সুর"], ["মুরগি", "🐔", "ডিম দেয়"]], "s": ["আমি বল চিনি।", "আজ আমরা বল শিখবো।"]}]}, {"name": "এসো লিখতে শিখি", "icon": "✏️", "color": "#14b8c4", "kind": "draw", "desc": "পেনসিল ধরে দাগ আর বর্ণ লিখতে শিখি", "lessons": [{"t": "পেনসিল ধরি", "w": [["ফুল", "🌸", "রঙিন"], ["নীল", "🔵", "রঙের নাম"], ["নৌকা", "⛵", "পানিতে চলে"], ["মেঘ", "☁️", "আকাশে ভাসে"]], "s": ["রং দিয়ে ফুল সাজাই।", "আমি ফুল আঁকতে পারি।"]}, {"t": "সোজা দাগ", "w": [["তারা", "⭐", "জ্বলজ্বলে"], ["রঙধনু", "🌈", "সাত রং"], ["ফুল", "🌸", "রঙিন"], ["নীল", "🔵", "রঙের নাম"]], "s": ["আমি তারা আঁকতে পারি।", "আমার ছবিতে তারা আর রঙধনু আছে।"]}, {"t": "বাঁকা দাগ", "w": [["প্রজাপতি", "🦋", "রঙিন"], ["তুলি", "🖌️", "রং লাগানোর"], ["বাড়ি", "🏠", "থাকার জায়গা"], ["হলুদ", "🟡", "রঙের নাম"]], "s": ["আমার ছবিতে প্রজাপতি আর তুলি আছে।", "প্রজাপতি দিয়ে সুন্দর ছবি হয়।"]}, {"t": "গোল দাগ", "w": [["দাগ", "➖", "রেখা"], ["পাখি", "🐦", "উড়ে"], ["চোখ", "👁️", "দেখার"], ["বল", "⚽", "খেলার"]], "s": ["আমার ছবিতে দাগ আর পাখি আছে।", "আমি দাগ আঁকতে পারি।"]}, {"t": "অ আ লিখি", "w": [["নৌকা", "⛵", "পানিতে চলে"], ["মেঘ", "☁️", "আকাশে ভাসে"], ["দাগ", "➖", "রেখা"], ["পাখি", "🐦", "উড়ে"]], "s": ["আমি নৌকা আঁকতে পারি।", "আমার ছবিতে নৌকা আর মেঘ আছে।"]}, {"t": "ক খ লিখি", "w": [["পাখি", "🐦", "উড়ে"], ["চোখ", "👁️", "দেখার"], ["বল", "⚽", "খেলার"], ["কাগজ", "📄", "আঁকার পাতা"]], "s": ["রং দিয়ে পাখি সাজাই।", "আমি পাখি আঁকতে পারি।"]}, {"t": "সংখ্যা লিখি", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["রং", "🎨", "লাল নীল হলুদ"], ["সূর্য", "☀️", "গোল আর হলুদ"]], "s": ["সংখ্যা দিয়ে সুন্দর ছবি হয়।", "আমার ছবিতে সংখ্যা আর গণনা আছে।"]}, {"t": "নিজের নাম লিখি", "w": [["মুখ", "😊", "হাসিমুখ"], ["ঘুড়ি", "🪁", "আকাশে ওড়ে"], ["পেনসিল", "✏️", "লেখার"], ["গাছ", "🌳", "সবুজ"]], "s": ["আমি মুখ আঁকতে পারি।", "মুখ দিয়ে সুন্দর ছবি হয়।"]}]}]}, {"id": "class1", "label": "প্রথম শ্রেণি", "en": "Class 1", "emoji": "1️⃣", "color": "#3d9bff", "age": "Class 1", "books": [{"name": "আমার বাংলা বই", "icon": "📚", "color": "#ff5d8f", "kind": "bangla", "desc": "বর্ণ, কারচিহ্ন, ছড়া আর গল্প — পুরো বই", "lessons": [{"t": "আমার পরিচয়", "w": [["নাম", "🏷️", "পরিচয়ের শব্দ"], ["ঠিকানা", "🏠", "বাড়ির জায়গা"], ["খেলা", "⚽", "ক্রীড়া"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"]], "s": ["নাম আর ঠিকানা আমাদের চেনা শব্দ।", "নাম দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "এসো রং করি ও আঁকি", "w": [["লাল", "🔴", "রঙের নাম"], ["নীল", "🔵", "রঙের নাম"], ["সবুজ", "🟢", "রঙের নাম"], ["হলুদ", "🟡", "রঙের নাম"]], "s": ["আমি লাল ভালোবাসি।", "আজকের পাঠে আমরা লাল শিখবো।"]}, {"t": "আমি ও আমার বিদ্যালয়", "w": [["বিদ্যালয়", "🏫", "স্কুল"], ["শিক্ষক", "👩‍🏫", "শেখান"], ["সহপাঠী", "🧑‍🤝‍🧑", "ক্লাসের বন্ধু"], ["নদী", "🏞️", "পানির ধারা"]], "s": ["আমি বিদ্যালয় ভালোবাসি।", "বিদ্যালয় দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "আমি ও আমার সহপাঠীরা", "w": [["সহপাঠী", "🧑‍🤝‍🧑", "ক্লাসের বন্ধু"], ["বন্ধু", "💛", "সাথি"], ["পাখি", "🐦", "পক্ষী"], ["খেলা", "⚽", "ক্রীড়া"]], "s": ["আমি সহপাঠী ভালোবাসি।", "সহপাঠী আর বন্ধু আমাদের চেনা শব্দ।"]}, {"t": "আঁকাআঁকি", "w": [["ভালোবাসা", "❤️", "মমতা"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"]], "s": ["আমি ভালোবাসা ভালোবাসি।", "ভালোবাসা আর রেলগাড়ি আমাদের চেনা শব্দ।"]}, {"t": "আমরা কী কী করি", "w": [["ফুল", "🌸", "পুষ্প"], ["গান", "🎶", "সুরের কথা"], ["ঋতু", "🍂", "মৌসুম"], ["বর্ণ", "🔡", "অক্ষর"]], "s": ["আমি ফুল ভালোবাসি।", "আজকের পাঠে আমরা ফুল শিখবো।"]}, {"t": "ছড়া", "w": [["ছড়া", "🎵", "ছন্দের কথা"], ["তাল", "🥁", "ছন্দ"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"]], "s": ["ছড়া আর তাল আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা ছড়া শিখবো।"]}, {"t": "বাঘ ও রাখাল", "w": [["বাঘ", "🐯", "বনের প্রাণী"], ["রাখাল", "🧑‍🌾", "গরু চরায়"], ["কলম", "🖊️", "লেখার"], ["গ্রাম", "🏡", "ছোটো জনপদ"]], "s": ["আমি বাঘ ভালোবাসি।", "বাঘ আর রাখাল আমাদের চেনা শব্দ।"]}, {"t": "বর্ণ শিখি: অ আ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["পতাকা", "🚩", "দেশের চিহ্ন"], ["বিকাল", "🌇", "দিনের শেষভাগ"]], "s": ["বর্ণ দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা বর্ণ শিখবো।"]}, {"t": "বর্ণ শিখি: ই ঈ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"], ["বৃষ্টি", "🌧️", "বর্ষা"]], "s": ["বর্ণ দিয়ে সুন্দর বাক্য হয়।", "বর্ণ আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "বর্ণ শিখি: উ ঊ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["ভালোবাসা", "❤️", "মমতা"], ["রেলগাড়ি", "🚂", "ট্রেন"]], "s": ["আমি বর্ণ ভালোবাসি।", "আজকের পাঠে আমরা বর্ণ শিখবো।"]}, {"t": "বর্ণ শিখি: ঋ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["বৃষ্টি", "🌧️", "বর্ষা"], ["আলো", "💡", "উজ্জ্বলতা"]], "s": ["বর্ণ দিয়ে সুন্দর বাক্য হয়।", "বর্ণ আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "বর্ণ শিখি: এ ঐ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"], ["বৃষ্টি", "🌧️", "বর্ষা"]], "s": ["বর্ণ আর শব্দ আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা বর্ণ শিখবো।"]}, {"t": "বর্ণ শিখি: ও ঔ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["বর্ণ দিয়ে সুন্দর বাক্য হয়।", "আমি বর্ণ ভালোবাসি।"]}, {"t": "স্বরবর্ণ", "w": [["দেশ", "🇧🇩", "বাংলাদেশ"], ["সকাল", "🌅", "দিনের শুরু"], ["বাজার", "🧺", "কেনাকাটার জায়গা"], ["গল্প", "📖", "কাহিনি"]], "s": ["আমি দেশ ভালোবাসি।", "আজকের পাঠে আমরা দেশ শিখবো।"]}, {"t": "ইতল বিতল", "w": [["গাছ", "🌳", "উদ্ভিদ"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"], ["বৃষ্টি", "🌧️", "বর্ষা"], ["আলো", "💡", "উজ্জ্বলতা"]], "s": ["গাছ আর ভাষা আমাদের চেনা শব্দ।", "আমি গাছ ভালোবাসি।"]}, {"t": "কারচিহ্ন দেখি-শুনি-বলি", "w": [["বল", "💪", "ধাক্কা বা টান"], ["ধাক্কা", "👋", "ঠেলা"], ["মাঠ", "🏟️", "খেলার জায়গা"], ["কবিতা", "🌸", "ছন্দের লেখা"]], "s": ["বল দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা বল শিখবো।"]}, {"t": "বর্ণ শিখি: ক খ গ ঘ ঙ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["বাড়ি", "🏠", "ঘর"], ["সূর্য", "☀️", "দিনের আলো"]], "s": ["বর্ণ আর শব্দ আমাদের চেনা শব্দ।", "বর্ণ দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "বর্ণ শিখি: চ ছ জ ঝ ঞ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["দেশ", "🇧🇩", "বাংলাদেশ"], ["সকাল", "🌅", "দিনের শুরু"]], "s": ["আজকের পাঠে আমরা বর্ণ শিখবো।", "বর্ণ দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "আ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["বই", "📚", "পড়ার"], ["বাবা", "👨", "পিতা"]], "s": ["কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।", "আমি কারচিহ্ন ভালোবাসি।"]}, {"t": "ই-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।", "কারচিহ্ন দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "ঈ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["কলম", "🖊️", "লেখার"], ["গ্রাম", "🏡", "ছোটো জনপদ"]], "s": ["কারচিহ্ন দিয়ে সুন্দর বাক্য হয়।", "আমি কারচিহ্ন ভালোবাসি।"]}, {"t": "বর্ণ শিখি: ট ঠ ড ঢ ণ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["বিকাল", "🌇", "দিনের শেষভাগ"], ["মাঠ", "🏟️", "খেলার জায়গা"]], "s": ["বর্ণ আর শব্দ আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা বর্ণ শিখবো।"]}, {"t": "বর্ণ শিখি: ত থ দ ধ ন", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["পাখি", "🐦", "পক্ষী"], ["খেলা", "⚽", "ক্রীড়া"]], "s": ["বর্ণ আর শব্দ আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা বর্ণ শিখবো।"]}, {"t": "ট্রেন", "w": [["ট্রেন", "🚂", "রেলগাড়ি"], ["স্টেশন", "🚉", "ট্রেন থামে"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["আমি ট্রেন ভালোবাসি।", "ট্রেন আর স্টেশন আমাদের চেনা শব্দ।"]}, {"t": "বর্ণ শিখি: প ফ ব ভ ম", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["খেলা", "⚽", "ক্রীড়া"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"]], "s": ["বর্ণ দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা বর্ণ শিখবো।"]}, {"t": "উ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"], ["বৃষ্টি", "🌧️", "বর্ষা"]], "s": ["আমি কারচিহ্ন ভালোবাসি।", "কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "ঊ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["পতাকা", "🚩", "দেশের চিহ্ন"], ["বিকাল", "🌇", "দিনের শেষভাগ"]], "s": ["কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা কারচিহ্ন শিখবো।"]}, {"t": "ঋ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["মা", "👩", "জননী"], ["ফুল", "🌸", "পুষ্প"]], "s": ["আমি কারচিহ্ন ভালোবাসি।", "কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "এ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["খেলা", "⚽", "ক্রীড়া"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"]], "s": ["আমি কারচিহ্ন ভালোবাসি।", "কারচিহ্ন দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "ঐ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"]], "s": ["আজকের পাঠে আমরা কারচিহ্ন শিখবো।", "কারচিহ্ন দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "বর্ণ শিখি: য র ল", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["পাখি", "🐦", "পক্ষী"], ["খেলা", "⚽", "ক্রীড়া"]], "s": ["আমি বর্ণ ভালোবাসি।", "বর্ণ আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "ও-কার ও ঔ-কার", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["খাতা", "📓", "লেখার"], ["বাড়ি", "🏠", "ঘর"]], "s": ["কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা কারচিহ্ন শিখবো।"]}, {"t": "বর্ণ শিখি: শ ষ স হ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["খাতা", "📓", "লেখার"], ["বাড়ি", "🏠", "ঘর"]], "s": ["বর্ণ দিয়ে সুন্দর বাক্য হয়।", "বর্ণ আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "বর্ণ শিখি: ড় ঢ় য় ৎ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["বই", "📚", "পড়ার"], ["বাবা", "👨", "পিতা"]], "s": ["বর্ণ দিয়ে সুন্দর বাক্য হয়।", "বর্ণ আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "বর্ণ শিখি: ং ঃ ঁ", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["স্কুল", "🏫", "বিদ্যালয়"], ["শহর", "🏙️", "বড় জনপদ"]], "s": ["বর্ণ আর শব্দ আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা বর্ণ শিখবো।"]}, {"t": "ছবি দেখি শব্দ বানাই", "w": [["বাড়ি", "🏠", "ঘর"], ["সূর্য", "☀️", "দিনের আলো"], ["হাসি", "😄", "আনন্দ"], ["নৌকা", "⛵", "জলযান"]], "s": ["আজকের পাঠে আমরা বাড়ি শিখবো।", "বাড়ি দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "এসো পড়ি ও লিখি", "w": [["শব্দ", "💬", "কথার একক"], ["কলম", "🖊️", "লেখার"], ["গ্রাম", "🏡", "ছোটো জনপদ"], ["চাঁদ", "🌙", "রাতের আলো"]], "s": ["আজকের পাঠে আমরা শব্দ শিখবো।", "আমি শব্দ ভালোবাসি।"]}, {"t": "ব্যঞ্জনবর্ণ", "w": [["গল্প", "📖", "কাহিনি"], ["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"], ["গাছ", "🌳", "উদ্ভিদ"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"]], "s": ["গল্প আর বন্ধু আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা গল্প শিখবো।"]}, {"t": "মামার বাড়ি", "w": [["মামা", "🧔", "মায়ের ভাই"], ["বাড়ি", "🏠", "ঘর"], ["ঋতু", "🍂", "মৌসুম"], ["বর্ণ", "🔡", "অক্ষর"]], "s": ["আমি মামা ভালোবাসি।", "মামা আর বাড়ি আমাদের চেনা শব্দ।"]}, {"t": "তুলির ঘর", "w": [["বাজার", "🧺", "কেনাকাটার জায়গা"], ["গল্প", "📖", "কাহিনি"], ["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"], ["গাছ", "🌳", "উদ্ভিদ"]], "s": ["আজকের পাঠে আমরা বাজার শিখবো।", "আমি বাজার ভালোবাসি।"]}, {"t": "ভোর হলো", "w": [["ভোর", "🌅", "সকালের শুরু"], ["পাখি", "🐦", "ডাকে"], ["শহর", "🏙️", "বড় জনপদ"], ["দেশ", "🇧🇩", "বাংলাদেশ"]], "s": ["ভোর দিয়ে সুন্দর বাক্য হয়।", "ভোর আর পাখি আমাদের চেনা শব্দ।"]}, {"t": "পড়ি ও লিখি", "w": [["শহর", "🏙️", "বড় জনপদ"], ["দেশ", "🇧🇩", "বাংলাদেশ"], ["সকাল", "🌅", "দিনের শুরু"], ["বাজার", "🧺", "কেনাকাটার জায়গা"]], "s": ["আমি শহর ভালোবাসি।", "শহর দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "যেতে যেতে পড়ি", "w": [["সকাল", "🌅", "দিনের শুরু"], ["বাজার", "🧺", "কেনাকাটার জায়গা"], ["গল্প", "📖", "কাহিনি"], ["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"]], "s": ["আজকের পাঠে আমরা সকাল শিখবো।", "সকাল দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "সাত দিনের কথা", "w": [["সোমবার", "📅", "সপ্তাহের দিন"], ["শুক্রবার", "📅", "ছুটির দিন"], ["নদী", "🏞️", "পানির ধারা"], ["পতাকা", "🚩", "দেশের চিহ্ন"]], "s": ["সোমবার দিয়ে সুন্দর বাক্য হয়।", "আমি সোমবার ভালোবাসি।"]}, {"t": "পিপড়া ও পায়রার গল্প", "w": [["পিঁপড়া", "🐜", "পরিশ্রমী"], ["পায়রা", "🕊️", "পাখি"], ["গ্রাম", "🏡", "ছোটো জনপদ"], ["চাঁদ", "🌙", "রাতের আলো"]], "s": ["আজকের পাঠে আমরা পিঁপড়া শিখবো।", "আমি পিঁপড়া ভালোবাসি।"]}, {"t": "আজকের দিন", "w": [["আজ", "📅", "এই দিন"], ["কাল", "🌅", "পরের দিন"], ["বৃষ্টি", "🌧️", "বর্ষা"], ["আলো", "💡", "উজ্জ্বলতা"]], "s": ["আজ দিয়ে সুন্দর বাক্য হয়।", "আমি আজ ভালোবাসি।"]}, {"t": "ছুটি", "w": [["ছুটি", "🎈", "বিশ্রামের দিন"], ["খেলা", "⚽", "মজা"], ["নৌকা", "⛵", "জলযান"], ["বাক্য", "📝", "পুরো কথা"]], "s": ["আমি ছুটি ভালোবাসি।", "ছুটি দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "আমাদের দেশ", "w": [["চাঁদ", "🌙", "রাতের আলো"], ["ভালোবাসা", "❤️", "মমতা"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["চাঁদ আর ভালোবাসা আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা চাঁদ শিখবো।"]}, {"t": "মায়ের রাজা", "w": [["ছড়া", "🎵", "ছন্দ"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"], ["পতাকা", "🚩", "দেশের চিহ্ন"]], "s": ["ছড়া দিয়ে সুন্দর বাক্য হয়।", "আমি ছড়া ভালোবাসি।"]}, {"t": "সংখ্যা শিখি", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["দেশ", "🇧🇩", "বাংলাদেশ"], ["সকাল", "🌅", "দিনের শুরু"]], "s": ["সংখ্যা দিয়ে সুন্দর বাক্য হয়।", "আমি সংখ্যা ভালোবাসি।"]}, {"t": "আমাদের মুক্তিযুদ্ধ", "w": [["মুক্তিযুদ্ধ", "🇧🇩", "স্বাধীনতার যুদ্ধ"], ["শহিদ", "🌹", "আত্মত্যাগী"], ["আলো", "💡", "উজ্জ্বলতা"], ["বই", "📚", "পড়ার"]], "s": ["মুক্তিযুদ্ধ দিয়ে সুন্দর বাক্য হয়।", "মুক্তিযুদ্ধ আর শহিদ আমাদের চেনা শব্দ।"]}, {"t": "শব্দ নিয়ে খেলা", "w": [["বিকাল", "🌇", "দিনের শেষভাগ"], ["মাঠ", "🏟️", "খেলার জায়গা"], ["কবিতা", "🌸", "ছন্দের লেখা"], ["মা", "👩", "জননী"]], "s": ["আজকের পাঠে আমরা বিকাল শিখবো।", "বিকাল দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "আমার ঠিকানা", "w": [["ঠিকানা", "🏠", "বাড়ির জায়গা"], ["গ্রাম", "🏡", "জনপদ"], ["গল্প", "📖", "কাহিনি"], ["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"]], "s": ["ঠিকানা দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা ঠিকানা শিখবো।"]}]}, {"name": "English For Today", "icon": "🔤", "color": "#3d9bff", "kind": "english", "desc": "Greetings, alphabet, numbers and rhymes", "lessons": [{"t": "Unit 1: Greetings", "w": [["Book", "📚", "বই"], ["Fish", "🐠", "মাছ"], ["Blue", "🔵", "নীল"], ["Listen", "👂", "শোনো"]], "s": ["Let us learn Book today.", "I can say Book."]}, {"t": "Unit 1: Farewells", "w": [["Flower", "🌸", "ফুল"], ["Sit", "🪑", "বসো"], ["Mother", "👩", "মা"], ["Good morning", "🌅", "শুভ সকাল"]], "s": ["This is Flower.", "Let us learn Flower today."]}, {"t": "Unit 2: Alphabet A–H", "w": [["Family", "👨‍👩‍👧", "পরিবার"], ["Hello", "👋", "হ্যালো"], ["School", "🏫", "বিদ্যালয়"], ["Bird", "🐦", "পাখি"]], "s": ["I can say Family.", "Let us learn Family today."]}, {"t": "Unit 2: Alphabet I–P", "w": [["Sun", "☀️", "সূর্য"], ["Green", "🟢", "সবুজ"], ["Look", "👀", "দেখো"], ["Clean", "🧼", "পরিষ্কার"]], "s": ["Let us learn Sun today.", "I can say Sun."]}, {"t": "Unit 2: Alphabet Q–Z", "w": [["Pen", "🖊️", "কলম"], ["Sun", "☀️", "সূর্য"], ["Green", "🟢", "সবুজ"], ["Look", "👀", "দেখো"]], "s": ["This is Pen.", "I like Pen and Sun."]}, {"t": "Unit 2: Numbers 1–10", "w": [["Book", "📚", "বই"], ["Fish", "🐠", "মাছ"], ["Blue", "🔵", "নীল"], ["Listen", "👂", "শোনো"]], "s": ["This is Book.", "I can say Book."]}, {"t": "Unit 3: Sit and Stand", "w": [["Tree", "🌳", "গাছ"], ["Three", "3️⃣", "তিন"], ["Family", "👨‍👩‍👧", "পরিবার"], ["Hello", "👋", "হ্যালো"]], "s": ["Let us learn Tree today.", "I can say Tree."]}, {"t": "Unit 3: Listen and Look", "w": [["One", "1️⃣", "এক"], ["Open", "📖", "খোলো"], ["Day", "🌞", "দিন"], ["Friend", "🧑‍🤝‍🧑", "বন্ধু"]], "s": ["This is One.", "I can say One."]}, {"t": "Unit 3: Open and Close", "w": [["Green", "🟢", "সবুজ"], ["Look", "👀", "দেখো"], ["Clean", "🧼", "পরিষ্কার"], ["Goodbye", "👋", "বিদায়"]], "s": ["I can say Green.", "Let us learn Green today."]}, {"t": "Unit 4: What's Your Name?", "w": [["Tree", "🌳", "গাছ"], ["Three", "3️⃣", "তিন"], ["Family", "👨‍👩‍👧", "পরিবার"], ["Hello", "👋", "হ্যালো"]], "s": ["This is Tree.", "I like Tree and Three."]}, {"t": "Unit 4: How Old Are You?", "w": [["Three", "3️⃣", "তিন"], ["Family", "👨‍👩‍👧", "পরিবার"], ["Hello", "👋", "হ্যালো"], ["School", "🏫", "বিদ্যালয়"]], "s": ["This is Three.", "I can say Three."]}, {"t": "Unit 4: Questions and Answers", "w": [["School", "🏫", "বিদ্যালয়"], ["Bird", "🐦", "পাখি"], ["Red", "🔴", "লাল"], ["Stand", "🧍", "দাঁড়াও"]], "s": ["This is School.", "I can say School."]}, {"t": "Unit 5: Rhymes", "w": [["Moon", "🌙", "চাঁদ"], ["One", "1️⃣", "এক"], ["Open", "📖", "খোলো"], ["Day", "🌞", "দিন"]], "s": ["I like Moon and One.", "Let us learn Moon today."]}, {"t": "Unit 5: Sounds", "w": [["Water", "💧", "পানি"], ["Two", "2️⃣", "দুই"], ["Close", "📕", "বন্ধ করো"], ["Night", "🌙", "রাত"]], "s": ["Let us learn Water today.", "This is Water."]}]}, {"name": "প্রাথমিক গণিত", "icon": "🔢", "color": "#2ec27e", "kind": "math", "desc": "গণনা, যোগ-বিয়োগ আর আকারের খেলা", "lessons": [{"t": "তুলনা করি", "w": [["বিয়োগ", "➖", "কমিয়ে ফেলা"], ["টাকা", "💵", "মুদ্রা"], ["কোণ", "📐", "দুই রেখার মিলন"], ["ভগ্নাংশ", "🧩", "অংশ"]], "s": ["গুনে গুনে বিয়োগ বের করি।", "আজ আমরা বিয়োগ শিখবো।"]}, {"t": "গণনা", "w": [["প্যাটার্ন", "🧩", "নিয়মের ছক"], ["শতক", "💯", "শতের দল"], ["বিয়োগ", "➖", "কমিয়ে ফেলা"], ["টাকা", "💵", "মুদ্রা"]], "s": ["আজ আমরা প্যাটার্ন শিখবো।", "প্যাটার্ন করতে আমার খুব মজা লাগে।"]}, {"t": "সংখ্যা (১ থেকে ১০)", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["ক্রম", "🔢", "পরপর সাজানো"], ["একক", "1️⃣", "এক এক করে"]], "s": ["সংখ্যা করতে আমার খুব মজা লাগে।", "আজ আমরা সংখ্যা শিখবো।"]}, {"t": "যোগের ধারণা", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["স্থানীয় মান", "🏠", "অঙ্কের জায়গার মান"], ["দিন", "📅", "সাত দিনে সপ্তাহ"]], "s": ["গুনে গুনে যোগ বের করি।", "আজ আমরা যোগ শিখবো।"]}, {"t": "বিয়োগের ধারণা", "w": [["বিয়োগ", "➖", "কমিয়ে ফেলা"], ["বিয়োগফল", "🟰", "বিয়োগের উত্তর"], ["ত্রিভুজ", "🔺", "তিন বাহু"], ["হালকা", "🪶", "ওজন কম"]], "s": ["বিয়োগ আর বিয়োগফল গণিতের মজার বিষয়।", "বিয়োগ করতে আমার খুব মজা লাগে।"]}, {"t": "সংখ্যা (১১ থেকে ২০)", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["রেখা", "➖", "সোজা দাগ"], ["অর্ধেক", "🍰", "দুই ভাগের এক ভাগ"]], "s": ["সংখ্যা আর গণনা গণিতের মজার বিষয়।", "গুনে গুনে সংখ্যা বের করি।"]}, {"t": "যোগ (১১ থেকে ২০)", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["গোল", "⭕", "বৃত্ত"], ["খাটো", "✂️", "দৈর্ঘ্য কম"]], "s": ["গুনে গুনে যোগ বের করি।", "যোগ করতে আমার খুব মজা লাগে।"]}, {"t": "বিয়োগ (১১ থেকে ২০)", "w": [["বিয়োগ", "➖", "কমিয়ে ফেলা"], ["বিয়োগফল", "🟰", "বিয়োগের উত্তর"], ["ভারী", "🏋️", "ওজন বেশি"], ["ক্রম", "🔢", "পরপর সাজানো"]], "s": ["বিয়োগ করতে আমার খুব মজা লাগে।", "আজ আমরা বিয়োগ শিখবো।"]}, {"t": "সংখ্যা (২১ থেকে ৪০)", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["স্থানীয় মান", "🏠", "অঙ্কের জায়গার মান"], ["দিন", "📅", "সাত দিনে সপ্তাহ"]], "s": ["গুনে গুনে সংখ্যা বের করি।", "সংখ্যা আর গণনা গণিতের মজার বিষয়।"]}, {"t": "সংখ্যা (৪১ থেকে ১০০)", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["লক্ষ", "🔢", "১০০০০০"], ["মাস", "📆", "বছরের ভাগ"]], "s": ["সংখ্যা করতে আমার খুব মজা লাগে।", "গুনে গুনে সংখ্যা বের করি।"]}, {"t": "যোগ", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["খাটো", "✂️", "দৈর্ঘ্য কম"], ["বিজোড়", "☝️", "একা একা"]], "s": ["যোগ আর যোগফল গণিতের মজার বিষয়।", "যোগ করতে আমার খুব মজা লাগে।"]}, {"t": "বিয়োগ", "w": [["বিয়োগ", "➖", "কমিয়ে ফেলা"], ["বিয়োগফল", "🟰", "বিয়োগের উত্তর"], ["জোড়", "👯", "দুই দুই করে"], ["লক্ষ", "🔢", "১০০০০০"]], "s": ["বিয়োগ আর বিয়োগফল গণিতের মজার বিষয়।", "আজ আমরা বিয়োগ শিখবো।"]}, {"t": "স্থানীয় মান", "w": [["মাস", "📆", "বছরের ভাগ"], ["বড়ো", "🐘", "আকারে বেশি"], ["বর্গ", "🟦", "চার সমান বাহু"], ["ভারী", "🏋️", "ওজন বেশি"]], "s": ["মাস করতে আমার খুব মজা লাগে।", "গুনে গুনে মাস বের করি।"]}, {"t": "প্যাটার্ন", "w": [["প্যাটার্ন", "🧩", "নিয়মের ছক"], ["ক্রম", "🔢", "পরপর"], ["পরিমাপ", "📏", "মাপা"], ["নামতা", "🔢", "গুণের ছক"]], "s": ["প্যাটার্ন করতে আমার খুব মজা লাগে।", "গুনে গুনে প্যাটার্ন বের করি।"]}, {"t": "জ্যামিতি", "w": [["ত্রিভুজ", "🔺", "তিন বাহু"], ["বর্গ", "🟦", "চার বাহু"], ["বৃত্ত", "⭕", "গোল"], ["দিন", "📅", "সাত দিনে সপ্তাহ"]], "s": ["ত্রিভুজ করতে আমার খুব মজা লাগে।", "গুনে গুনে ত্রিভুজ বের করি।"]}, {"t": "বাংলাদেশি মুদ্রা", "w": [["টাকা", "💵", "বাংলাদেশি মুদ্রা"], ["পয়সা", "🪙", "ছোটো মুদ্রা"], ["উপাত্ত", "📊", "তথ্য"], ["সময়", "🕐", "ঘণ্টা মিনিট"]], "s": ["টাকা আর পয়সা গণিতের মজার বিষয়।", "আজ আমরা টাকা শিখবো।"]}]}]}, {"id": "class2", "label": "দ্বিতীয় শ্রেণি", "en": "Class 2", "emoji": "2️⃣", "color": "#2ec27e", "age": "Class 2", "books": [{"name": "আমার বাংলা বই", "icon": "📚", "color": "#ff5d8f", "kind": "bangla", "desc": "গল্প, কবিতা, যুক্তবর্ণ — পুরো বই", "lessons": [{"t": "আমার পরিচয়", "w": [["নাম", "🏷️", "পরিচয়ের শব্দ"], ["ঠিকানা", "🏠", "বাড়ির জায়গা"], ["কলম", "🖊️", "লেখার"], ["গ্রাম", "🏡", "ছোটো জনপদ"]], "s": ["নাম আর ঠিকানা আমাদের চেনা শব্দ।", "নাম দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "স্কুলে কেমন লাগছে", "w": [["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"], ["গাছ", "🌳", "উদ্ভিদ"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"], ["বৃষ্টি", "🌧️", "বর্ষা"]], "s": ["বন্ধু দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা বন্ধু শিখবো।"]}, {"t": "আমার বাড়ি আমার কাজ", "w": [["পাখি", "🐦", "পক্ষী"], ["খেলা", "⚽", "ক্রীড়া"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"], ["শব্দ", "💬", "কথার একক"]], "s": ["আজকের পাঠে আমরা পাখি শিখবো।", "পাখি দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "ডালিমকুমার ও কঙ্কাবতী", "w": [["কলম", "🖊️", "লেখার"], ["গ্রাম", "🏡", "ছোটো জনপদ"], ["চাঁদ", "🌙", "রাতের আলো"], ["ভালোবাসা", "❤️", "মমতা"]], "s": ["কলম আর গ্রাম আমাদের চেনা শব্দ।", "কলম দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "আবার পড়ি বর্ণমালা", "w": [["মাঠ", "🏟️", "খেলার জায়গা"], ["কবিতা", "🌸", "ছন্দের লেখা"], ["মা", "👩", "জননী"], ["ফুল", "🌸", "পুষ্প"]], "s": ["আমি মাঠ ভালোবাসি।", "মাঠ আর কবিতা আমাদের চেনা শব্দ।"]}, {"t": "আয় দেখে যা নাচ", "w": [["আলো", "💡", "উজ্জ্বলতা"], ["বই", "📚", "পড়ার"], ["বাবা", "👨", "পিতা"], ["পাখি", "🐦", "পক্ষী"]], "s": ["আলো দিয়ে সুন্দর বাক্য হয়।", "আমি আলো ভালোবাসি।"]}, {"t": "কারচিহ্ন দিয়ে শব্দ বানাই", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["খেলা", "⚽", "ক্রীড়া"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"]], "s": ["কারচিহ্ন দিয়ে সুন্দর বাক্য হয়।", "আমি কারচিহ্ন ভালোবাসি।"]}, {"t": "সিংহ আর ইঁদুরের গল্প", "w": [["সিংহ", "🦁", "বনের রাজা"], ["ইঁদুর", "🐭", "ছোটো প্রাণী"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["সিংহ আর ইঁদুর আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা সিংহ শিখবো।"]}, {"t": "দেখে বুঝে কাজ করি", "w": [["নৌকা", "⛵", "জলযান"], ["বাক্য", "📝", "পুরো কথা"], ["স্কুল", "🏫", "বিদ্যালয়"], ["শহর", "🏙️", "বড় জনপদ"]], "s": ["আজকের পাঠে আমরা নৌকা শিখবো।", "নৌকা দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "যুক্তবর্ণ শিখি", "w": [["বর্ণ", "🔡", "অক্ষর"], ["শব্দ", "💬", "বর্ণ দিয়ে তৈরি"], ["বৃষ্টি", "🌧️", "বর্ষা"], ["আলো", "💡", "উজ্জ্বলতা"]], "s": ["আজকের পাঠে আমরা বর্ণ শিখবো।", "বর্ণ আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "একুশের গান", "w": [["একুশে ফেব্রুয়ারি", "🌹", "ভাষা দিবস"], ["শহিদ মিনার", "🏛️", "স্মৃতিস্তম্ভ"], ["হাসি", "😄", "আনন্দ"], ["নৌকা", "⛵", "জলযান"]], "s": ["একুশে ফেব্রুয়ারি আর শহিদ মিনার আমাদের চেনা শব্দ।", "আমি একুশে ফেব্রুয়ারি ভালোবাসি।"]}, {"t": "ফলাচিহ্ন শিখি", "w": [["ফলাচিহ্ন", "✍️", "যুক্ত বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["বর্ণ", "🔡", "অক্ষর"], ["খাতা", "📓", "লেখার"]], "s": ["ফলাচিহ্ন দিয়ে সুন্দর বাক্য হয়।", "আমি ফলাচিহ্ন ভালোবাসি।"]}, {"t": "রেফ চিনি", "w": [["নৌকা", "⛵", "জলযান"], ["বাক্য", "📝", "পুরো কথা"], ["স্কুল", "🏫", "বিদ্যালয়"], ["শহর", "🏙️", "বড় জনপদ"]], "s": ["নৌকা দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা নৌকা শিখবো।"]}, {"t": "নানা রকম লেখা", "w": [["চাঁদ", "🌙", "রাতের আলো"], ["ভালোবাসা", "❤️", "মমতা"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["চাঁদ দিয়ে সুন্দর বাক্য হয়।", "আমি চাঁদ ভালোবাসি।"]}, {"t": "কাজের আনন্দ", "w": [["কবিতা", "🌸", "ছন্দের লেখা"], ["মা", "👩", "জননী"], ["ফুল", "🌸", "পুষ্প"], ["গান", "🎶", "সুরের কথা"]], "s": ["আজকের পাঠে আমরা কবিতা শিখবো।", "কবিতা দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "বাক্য লিখি", "w": [["বাক্য", "📝", "পুরো কথা"], ["শব্দ", "💬", "বাক্যের অংশ"], ["নৌকা", "⛵", "জলযান"], ["স্কুল", "🏫", "বিদ্যালয়"]], "s": ["আজকের পাঠে আমরা বাক্য শিখবো।", "বাক্য আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "রাজুর আঁকা ছবি", "w": [["আলো", "💡", "উজ্জ্বলতা"], ["বই", "📚", "পড়ার"], ["বাবা", "👨", "পিতা"], ["পাখি", "🐦", "পক্ষী"]], "s": ["আজকের পাঠে আমরা আলো শিখবো।", "আলো দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "গ্রাম ও শহর", "w": [["গ্রাম", "🏡", "ছোটো জনপদ"], ["মাঠ", "🌾", "ফসলের জায়গা"], ["সকাল", "🌅", "দিনের শুরু"], ["বাজার", "🧺", "কেনাকাটার জায়গা"]], "s": ["গ্রাম দিয়ে সুন্দর বাক্য হয়।", "আমি গ্রাম ভালোবাসি।"]}, {"t": "প্রজাপতি", "w": [["প্রজাপতি", "🦋", "রঙিন পাখা"], ["ফুল", "🌸", "মধু থাকে"], ["পতাকা", "🚩", "দেশের চিহ্ন"], ["বিকাল", "🌇", "দিনের শেষভাগ"]], "s": ["আজকের পাঠে আমরা প্রজাপতি শিখবো।", "প্রজাপতি দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "বিড়াল ছানা", "w": [["বিড়াল", "🐱", "মিউ মিউ"], ["ছানা", "🐾", "ছোট্ট বাচ্চা"], ["গাছ", "🌳", "উদ্ভিদ"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"]], "s": ["আমি বিড়াল ভালোবাসি।", "বিড়াল দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "ছয় ঋতু", "w": [["ঋতু", "🍂", "মৌসুম"], ["বর্ষা", "🌧️", "বৃষ্টির ঋতু"], ["গ্রাম", "🏡", "ছোটো জনপদ"], ["চাঁদ", "🌙", "রাতের আলো"]], "s": ["ঋতু দিয়ে সুন্দর বাক্য হয়।", "আমি ঋতু ভালোবাসি।"]}, {"t": "নববর্ষ", "w": [["নববর্ষ", "🎊", "নতুন বছর"], ["পহেলা বৈশাখ", "🌸", "বাংলা বছরের প্রথম দিন"], ["দেশ", "🇧🇩", "বাংলাদেশ"], ["সকাল", "🌅", "দিনের শুরু"]], "s": ["আমি নববর্ষ ভালোবাসি।", "আজকের পাঠে আমরা নববর্ষ শিখবো।"]}, {"t": "আমাদের ছোটো নদী", "w": [["নদী", "🏞️", "পানি বয়ে যায়"], ["নৌকা", "⛵", "পানিতে চলে"], ["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"], ["গাছ", "🌳", "উদ্ভিদ"]], "s": ["নদী আর নৌকা আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা নদী শিখবো।"]}, {"t": "নিজের মতো লিখি", "w": [["গাছ", "🌳", "উদ্ভিদ"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"], ["বৃষ্টি", "🌧️", "বর্ষা"], ["আলো", "💡", "উজ্জ্বলতা"]], "s": ["আজকের পাঠে আমরা গাছ শিখবো।", "গাছ আর ভাষা আমাদের চেনা শব্দ।"]}, {"t": "সবাই মিলে কাজ করি", "w": [["পাখি", "🐦", "পক্ষী"], ["খেলা", "⚽", "ক্রীড়া"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"], ["শব্দ", "💬", "কথার একক"]], "s": ["আজকের পাঠে আমরা পাখি শিখবো।", "পাখি আর খেলা আমাদের চেনা শব্দ।"]}, {"t": "মুক্তিসেনা", "w": [["মুক্তিসেনা", "🇧🇩", "মুক্তিযোদ্ধা"], ["সাহস", "💪", "ভয় না পাওয়া"], ["শহর", "🏙️", "বড় জনপদ"], ["দেশ", "🇧🇩", "বাংলাদেশ"]], "s": ["মুক্তিসেনা আর সাহস আমাদের চেনা শব্দ।", "আমি মুক্তিসেনা ভালোবাসি।"]}, {"t": "দুখু মিয়ার জীবন", "w": [["চাঁদ", "🌙", "রাতের আলো"], ["ভালোবাসা", "❤️", "মমতা"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["চাঁদ দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা চাঁদ শিখবো।"]}, {"t": "স্কুলের মাঠে", "w": [["বাক্য", "📝", "পুরো কথা"], ["স্কুল", "🏫", "বিদ্যালয়"], ["শহর", "🏙️", "বড় জনপদ"], ["দেশ", "🇧🇩", "বাংলাদেশ"]], "s": ["বাক্য দিয়ে সুন্দর বাক্য হয়।", "আমি বাক্য ভালোবাসি।"]}, {"t": "বাক্য নিয়ে খেলা", "w": [["বাক্য", "📝", "পুরো কথা"], ["শব্দ", "💬", "বাক্যের অংশ"], ["গল্প", "📖", "কাহিনি"], ["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"]], "s": ["বাক্য দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা বাক্য শিখবো।"]}, {"t": "শব্দ ভান্ডার", "w": [["শব্দ", "💬", "কথার একক"], ["অর্থ", "📖", "মানে"], ["পাখি", "🐦", "পক্ষী"], ["খেলা", "⚽", "ক্রীড়া"]], "s": ["আজকের পাঠে আমরা শব্দ শিখবো।", "শব্দ আর অর্থ আমাদের চেনা শব্দ।"]}]}, {"name": "English For Today", "icon": "🔤", "color": "#3d9bff", "kind": "english", "desc": "Words, days, colours, animals and stories", "lessons": [{"t": "Unit 1: Greetings, Introductions and Farewells", "w": [["Close", "📕", "বন্ধ করো"], ["Night", "🌙", "রাত"], ["Teacher", "👩‍🏫", "শিক্ষক"], ["Dog", "🐶", "কুকুর"]], "s": ["This is Close.", "I can say Close."]}, {"t": "Unit 2: The Alphabet and Words", "w": [["Tree", "🌳", "গাছ"], ["Three", "3️⃣", "তিন"], ["Family", "👨‍👩‍👧", "পরিবার"], ["Hello", "👋", "হ্যালো"]], "s": ["Let us learn Tree today.", "I can say Tree."]}, {"t": "Unit 2: Numbers", "w": [["Day", "🌞", "দিন"], ["Friend", "🧑‍🤝‍🧑", "বন্ধু"], ["Cat", "🐱", "বিড়াল"], ["Tree", "🌳", "গাছ"]], "s": ["I can say Day.", "This is Day."]}, {"t": "Unit 3: Commands, Instructions and Requests", "w": [["Look", "👀", "দেখো"], ["Clean", "🧼", "পরিষ্কার"], ["Goodbye", "👋", "বিদায়"], ["Mango", "🥭", "আম"]], "s": ["I can say Look.", "I like Look and Clean."]}, {"t": "Unit 4: Asking and Answering Questions", "w": [["Blue", "🔵", "নীল"], ["Listen", "👂", "শোনো"], ["Happy", "😄", "খুশি"], ["Please", "🥺", "অনুগ্রহ করে"]], "s": ["This is Blue.", "Let us learn Blue today."]}, {"t": "Unit 5: Days of the Week", "w": [["Open", "📖", "খোলো"], ["Day", "🌞", "দিন"], ["Friend", "🧑‍🤝‍🧑", "বন্ধু"], ["Cat", "🐱", "বিড়াল"]], "s": ["Let us learn Open today.", "I like Open and Day."]}, {"t": "Unit 6: Let's Play with Sounds", "w": [["Moon", "🌙", "চাঁদ"], ["One", "1️⃣", "এক"], ["Open", "📖", "খোলো"], ["Day", "🌞", "দিন"]], "s": ["I can say Moon.", "I like Moon and One."]}, {"t": "Unit 7: Colours, Shapes and Signs", "w": [["Open", "📖", "খোলো"], ["Day", "🌞", "দিন"], ["Friend", "🧑‍🤝‍🧑", "বন্ধু"], ["Cat", "🐱", "বিড়াল"]], "s": ["I like Open and Day.", "Let us learn Open today."]}, {"t": "Unit 8: My Family, Friends and I", "w": [["Pen", "🖊️", "কলম"], ["Sun", "☀️", "সূর্য"], ["Green", "🟢", "সবুজ"], ["Look", "👀", "দেখো"]], "s": ["I can say Pen.", "I like Pen and Sun."]}, {"t": "Unit 9: Animals and Birds", "w": [["Hello", "👋", "হ্যালো"], ["School", "🏫", "বিদ্যালয়"], ["Bird", "🐦", "পাখি"], ["Red", "🔴", "লাল"]], "s": ["This is Hello.", "I can say Hello."]}, {"t": "Unit 10: Story Time", "w": [["Dog", "🐶", "কুকুর"], ["Flower", "🌸", "ফুল"], ["Sit", "🪑", "বসো"], ["Mother", "👩", "মা"]], "s": ["I like Dog and Flower.", "Let us learn Dog today."]}]}, {"name": "প্রাথমিক গণিত", "icon": "🔢", "color": "#2ec27e", "kind": "math", "desc": "স্থানীয় মান, যোগ-বিয়োগ, গুণ আর পরিমাপ", "lessons": [{"t": "সংখ্যা ও স্থানীয় মান (১)", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["বড়ো", "🐘", "আকারে বেশি"], ["বর্গ", "🟦", "চার সমান বাহু"]], "s": ["সংখ্যা আর গণনা গণিতের মজার বিষয়।", "সংখ্যা করতে আমার খুব মজা লাগে।"]}, {"t": "সংখ্যা ও স্থানীয় মান (২)", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["গুণ", "✖️", "বারবার যোগ"], ["পয়সা", "🪙", "ছোটো মুদ্রা"]], "s": ["আজ আমরা সংখ্যা শিখবো।", "গুনে গুনে সংখ্যা বের করি।"]}, {"t": "যোগ ও বিয়োগ (১)", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["সপ্তাহ", "🗓️", "সাত দিন"], ["সমান", "🟰", "একই পরিমাণ"]], "s": ["আজ আমরা যোগ শিখবো।", "যোগ করতে আমার খুব মজা লাগে।"]}, {"t": "যোগ ও বিয়োগ (২)", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["অর্ধেক", "🍰", "দুই ভাগের এক ভাগ"], ["উপাত্ত", "📊", "তথ্য"]], "s": ["যোগ করতে আমার খুব মজা লাগে।", "গুনে গুনে যোগ বের করি।"]}, {"t": "গুণ (১)", "w": [["গুণ", "✖️", "বারবার যোগ"], ["নামতা", "🔢", "গুণের ছক"], ["অর্ধেক", "🍰", "দুই ভাগের এক ভাগ"], ["উপাত্ত", "📊", "তথ্য"]], "s": ["গুণ করতে আমার খুব মজা লাগে।", "গুনে গুনে গুণ বের করি।"]}, {"t": "গুণ (২)", "w": [["গুণ", "✖️", "বারবার যোগ"], ["নামতা", "🔢", "গুণের ছক"], ["স্থানীয় মান", "🏠", "অঙ্কের জায়গার মান"], ["দিন", "📅", "সাত দিনে সপ্তাহ"]], "s": ["গুণ আর নামতা গণিতের মজার বিষয়।", "আজ আমরা গুণ শিখবো।"]}, {"t": "জ্যামিতিক আকৃতি ও প্যাটার্ন", "w": [["ত্রিভুজ", "🔺", "তিন বাহু"], ["বর্গ", "🟦", "চার বাহু"], ["বৃত্ত", "⭕", "গোল"], ["গুণ", "✖️", "বারবার যোগ"]], "s": ["আজ আমরা ত্রিভুজ শিখবো।", "ত্রিভুজ করতে আমার খুব মজা লাগে।"]}, {"t": "পরিমাপ", "w": [["মিটার", "📏", "দৈর্ঘ্যের একক"], ["কিলোগ্রাম", "⚖️", "ওজনের একক"], ["বিজোড়", "☝️", "একা একা"], ["দশক", "🔟", "দশের দল"]], "s": ["মিটার আর কিলোগ্রাম গণিতের মজার বিষয়।", "গুনে গুনে মিটার বের করি।"]}, {"t": "মুদ্রা", "w": [["টাকা", "💵", "বাংলাদেশি মুদ্রা"], ["পয়সা", "🪙", "ছোটো মুদ্রা"], ["ত্রিভুজ", "🔺", "তিন বাহু"], ["হালকা", "🪶", "ওজন কম"]], "s": ["গুনে গুনে টাকা বের করি।", "টাকা করতে আমার খুব মজা লাগে।"]}, {"t": "উপাত্ত", "w": [["উপাত্ত", "📊", "তথ্য"], ["তালিকা", "📋", "সাজানো তথ্য"], ["পয়সা", "🪙", "ছোটো মুদ্রা"], ["পরিমাপ", "📏", "মাপা"]], "s": ["আজ আমরা উপাত্ত শিখবো।", "উপাত্ত করতে আমার খুব মজা লাগে।"]}]}]}, {"id": "class3", "label": "তৃতীয় শ্রেণি", "en": "Class 3", "emoji": "3️⃣", "color": "#ff9f2e", "age": "Class 3", "books": [{"name": "আমার বাংলা বই", "icon": "📚", "color": "#ff5d8f", "kind": "bangla", "desc": "গল্প, কবিতা আর লেখার মজা — পুরো বই", "lessons": [{"t": "আমাদের কথা", "w": [["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"]], "s": ["রেলগাড়ি আর ছড়া আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা রেলগাড়ি শিখবো।"]}, {"t": "আমাদের পরিবার ও আমাদের প্রতিবেশী", "w": [["মা", "👩", "জননী"], ["বাবা", "👨", "পিতা"], ["ভাই", "👦", "সহোদর"], ["বোন", "👧", "সহোদরা"]], "s": ["আজকের পাঠে আমরা মা শিখবো।", "মা আর বাবা আমাদের চেনা শব্দ।"]}, {"t": "ময়লার বাকসো", "w": [["ময়লা", "🗑️", "আবর্জনা"], ["পরিষ্কার", "🧼", "ঝকঝকে"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["ময়লা দিয়ে সুন্দর বাক্য হয়।", "আমি ময়লা ভালোবাসি।"]}, {"t": "আবার পড়ি কারচিহ্ন", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["গান", "🎶", "সুরের কথা"], ["ঋতু", "🍂", "মৌসুম"]], "s": ["কারচিহ্ন দিয়ে সুন্দর বাক্য হয়।", "কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "আবার পড়ি ফলাচিহ্ন", "w": [["ফলাচিহ্ন", "✍️", "যুক্ত বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"]], "s": ["আমি ফলাচিহ্ন ভালোবাসি।", "ফলাচিহ্ন আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "দেখে বুঝে কাজ করি", "w": [["স্কুল", "🏫", "বিদ্যালয়"], ["শহর", "🏙️", "বড় জনপদ"], ["দেশ", "🇧🇩", "বাংলাদেশ"], ["সকাল", "🌅", "দিনের শুরু"]], "s": ["আজকের পাঠে আমরা স্কুল শিখবো।", "স্কুল দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "ঘাসফড়িং আর পিঁপড়ার গল্প", "w": [["ঘাসফড়িং", "🦗", "লাফায়"], ["পিঁপড়া", "🐜", "পরিশ্রমী"], ["স্কুল", "🏫", "বিদ্যালয়"], ["শহর", "🏙️", "বড় জনপদ"]], "s": ["ঘাসফড়িং আর পিঁপড়া আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা ঘাসফড়িং শিখবো।"]}, {"t": "আমি হব", "w": [["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"], ["পতাকা", "🚩", "দেশের চিহ্ন"], ["বিকাল", "🌇", "দিনের শেষভাগ"]], "s": ["আমি শিক্ষক ভালোবাসি।", "শিক্ষক আর নদী আমাদের চেনা শব্দ।"]}, {"t": "ব্যাঙের সাজা", "w": [["ব্যাঙ", "🐸", "লাফায়"], ["পুকুর", "🏞️", "পানি থাকে"], ["বিকাল", "🌇", "দিনের শেষভাগ"], ["মাঠ", "🏟️", "খেলার জায়গা"]], "s": ["ব্যাঙ দিয়ে সুন্দর বাক্য হয়।", "ব্যাঙ আর পুকুর আমাদের চেনা শব্দ।"]}, {"t": "বাক্য পড়ি ও লিখি", "w": [["বাক্য", "📝", "পুরো কথা"], ["শব্দ", "💬", "বাক্যের অংশ"], ["বৃষ্টি", "🌧️", "বর্ষা"], ["আলো", "💡", "উজ্জ্বলতা"]], "s": ["আজকের পাঠে আমরা বাক্য শিখবো।", "বাক্য দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "আনন্দের দিন", "w": [["বাবা", "👨", "পিতা"], ["পাখি", "🐦", "পক্ষী"], ["খেলা", "⚽", "ক্রীড়া"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"]], "s": ["আমি বাবা ভালোবাসি।", "বাবা আর পাখি আমাদের চেনা শব্দ।"]}, {"t": "বালুচরের একদিন", "w": [["বন্ধু", "🧑‍🤝‍🧑", "সহপাঠী"], ["গাছ", "🌳", "উদ্ভিদ"], ["ভাষা", "🗣️", "কথা বলার মাধ্যম"], ["বৃষ্টি", "🌧️", "বর্ষা"]], "s": ["আজকের পাঠে আমরা বন্ধু শিখবো।", "আমি বন্ধু ভালোবাসি।"]}, {"t": "আমাদের গ্রাম", "w": [["গ্রাম", "🏡", "ছোটো জনপদ"], ["মাঠ", "🌾", "ফসলের জায়গা"], ["শব্দ", "💬", "কথার একক"], ["কলম", "🖊️", "লেখার"]], "s": ["আমি গ্রাম ভালোবাসি।", "গ্রাম দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "নদীর দেশ", "w": [["নদী", "🏞️", "পানি বয়ে যায়"], ["নৌকা", "⛵", "পানিতে চলে"], ["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"]], "s": ["নদী দিয়ে সুন্দর বাক্য হয়।", "নদী আর নৌকা আমাদের চেনা শব্দ।"]}, {"t": "হার-জিতের গল্প", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"], ["শব্দ", "💬", "কথার একক"]], "s": ["আজকের পাঠে আমরা গল্প শিখবো।", "গল্প আর চরিত্র আমাদের চেনা শব্দ।"]}, {"t": "হাসি", "w": [["নদী", "🏞️", "পানির ধারা"], ["পতাকা", "🚩", "দেশের চিহ্ন"], ["বিকাল", "🌇", "দিনের শেষভাগ"], ["মাঠ", "🏟️", "খেলার জায়গা"]], "s": ["নদী দিয়ে সুন্দর বাক্য হয়।", "নদী আর পতাকা আমাদের চেনা শব্দ।"]}, {"t": "আমাদের উৎসব", "w": [["উৎসব", "🎉", "আনন্দের দিন"], ["মেলা", "🎡", "জমায়েত"], ["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"], ["শব্দ", "💬", "কথার একক"]], "s": ["উৎসব দিয়ে সুন্দর বাক্য হয়।", "উৎসব আর মেলা আমাদের চেনা শব্দ।"]}, {"t": "রাষ্ট্রভাষা বাংলা চাই", "w": [["রাষ্ট্রভাষা", "🗣️", "দেশের ভাষা"], ["বাংলা", "🇧🇩", "আমাদের ভাষা"], ["ছড়া", "🎵", "ছন্দ"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"]], "s": ["আজকের পাঠে আমরা রাষ্ট্রভাষা শিখবো।", "আমি রাষ্ট্রভাষা ভালোবাসি।"]}, {"t": "আজিকার শিশু", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["কবিতা", "🌸", "ছন্দের লেখা"], ["মা", "👩", "জননী"]], "s": ["আমি কারচিহ্ন ভালোবাসি।", "কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।"]}, {"t": "ঢাকাই মসলিন", "w": [["মসলিন", "🧵", "ঢাকার বিখ্যাত কাপড়"], ["তাঁতি", "🧶", "কাপড় বোনেন"], ["শব্দ", "💬", "কথার একক"], ["কলম", "🖊️", "লেখার"]], "s": ["আমি মসলিন ভালোবাসি।", "মসলিন আর তাঁতি আমাদের চেনা শব্দ।"]}, {"t": "হজরত আবু বকর (রা)", "w": [["হজরত আবু বকর (রা)", "🌙", "মহান সাহাবি"], ["সততা", "🤝", "সৎ থাকা"], ["পতাকা", "🚩", "দেশের চিহ্ন"], ["বিকাল", "🌇", "দিনের শেষভাগ"]], "s": ["হজরত আবু বকর (রা) আর সততা আমাদের চেনা শব্দ।", "হজরত আবু বকর (রা) দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "আমার পণ", "w": [["প্রজাপতি", "🦋", "রঙিন পতঙ্গ"], ["শব্দ", "💬", "কথার একক"], ["কলম", "🖊️", "লেখার"], ["গ্রাম", "🏡", "ছোটো জনপদ"]], "s": ["আজকের পাঠে আমরা প্রজাপতি শিখবো।", "প্রজাপতি দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "মানব জয়ের গল্প", "w": [["গল্প", "📖", "কাহিনি"], ["চরিত্র", "🧑", "গল্পের মানুষ"], ["ঋতু", "🍂", "মৌসুম"], ["বর্ণ", "🔡", "অক্ষর"]], "s": ["আমি গল্প ভালোবাসি।", "গল্প দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "তালগাছ", "w": [["তালগাছ", "🌴", "লম্বা গাছ"], ["তাল", "🥥", "ফল"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"]], "s": ["তালগাছ আর তাল আমাদের চেনা শব্দ।", "আজকের পাঠে আমরা তালগাছ শিখবো।"]}, {"t": "রবীন্দ্রনাথ ঠাকুরের ছেলেবেলা", "w": [["রবীন্দ্রনাথ ঠাকুর", "✒️", "বিশ্বকবি"], ["কবিতা", "🌸", "ছন্দের লেখা"], ["নৌকা", "⛵", "জলযান"], ["বাক্য", "📝", "পুরো কথা"]], "s": ["আজকের পাঠে আমরা রবীন্দ্রনাথ ঠাকুর শিখবো।", "আমি রবীন্দ্রনাথ ঠাকুর ভালোবাসি।"]}, {"t": "আদর্শ ছেলে", "w": [["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"]], "s": ["আমি রেলগাড়ি ভালোবাসি।", "রেলগাড়ি আর ছড়া আমাদের চেনা শব্দ।"]}, {"t": "মুক্তিযুদ্ধে রাজারবাগ", "w": [["মুক্তিযুদ্ধ", "🇧🇩", "স্বাধীনতার যুদ্ধ"], ["শহিদ", "🌹", "আত্মত্যাগী"], ["ছড়া", "🎵", "ছন্দ"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"]], "s": ["আমি মুক্তিযুদ্ধ ভালোবাসি।", "মুক্তিযুদ্ধ দিয়ে সুন্দর বাক্য হয়।"]}, {"t": "নিজের মতো লিখি", "w": [["রেলগাড়ি", "🚂", "ট্রেন"], ["ছড়া", "🎵", "ছন্দ"], ["শিক্ষক", "👩‍🏫", "শেখান যিনি"], ["নদী", "🏞️", "পানির ধারা"]], "s": ["আজকের পাঠে আমরা রেলগাড়ি শিখবো।", "রেলগাড়ি আর ছড়া আমাদের চেনা শব্দ।"]}, {"t": "প্রতিযোগিতায় নাম লিখি", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["নৌকা", "⛵", "জলযান"], ["বাক্য", "📝", "পুরো কথা"]], "s": ["যোগ দিয়ে সুন্দর বাক্য হয়।", "আজকের পাঠে আমরা যোগ শিখবো।"]}, {"t": "শব্দ ভাণ্ডার", "w": [["শব্দ", "💬", "কথার একক"], ["অর্থ", "📖", "মানে"], ["কবিতা", "🌸", "ছন্দের লেখা"], ["মা", "👩", "জননী"]], "s": ["আজকের পাঠে আমরা শব্দ শিখবো।", "শব্দ দিয়ে সুন্দর বাক্য হয়।"]}]}, {"name": "English For Today", "icon": "🔤", "color": "#3d9bff", "kind": "english", "desc": "Family, sounds, cleanliness, water and fables", "lessons": [{"t": "Unit 1: Greetings, Farewells, Introductions and Numbers", "w": [["Hello", "👋", "হ্যালো"], ["School", "🏫", "বিদ্যালয়"], ["Bird", "🐦", "পাখি"], ["Red", "🔴", "লাল"]], "s": ["I can say Hello.", "This is Hello."]}, {"t": "Unit 2: My Friends, Family and Numbers", "w": [["Open", "📖", "খোলো"], ["Day", "🌞", "দিন"], ["Friend", "🧑‍🤝‍🧑", "বন্ধু"], ["Cat", "🐱", "বিড়াল"]], "s": ["This is Open.", "I like Open and Day."]}, {"t": "Unit 3: Commands, Instructions, Requests and Numbers", "w": [["Green", "🟢", "সবুজ"], ["Look", "👀", "দেখো"], ["Clean", "🧼", "পরিষ্কার"], ["Goodbye", "👋", "বিদায়"]], "s": ["Let us learn Green today.", "I like Green and Look."]}, {"t": "Unit 4: Let's Play with Sounds and Numbers", "w": [["Clean", "🧼", "পরিষ্কার"], ["Goodbye", "👋", "বিদায়"], ["Mango", "🥭", "আম"], ["Water", "💧", "পানি"]], "s": ["Let us learn Clean today.", "I can say Clean."]}, {"t": "Unit 5: Their Days", "w": [["One", "1️⃣", "এক"], ["Open", "📖", "খোলো"], ["Day", "🌞", "দিন"], ["Friend", "🧑‍🤝‍🧑", "বন্ধু"]], "s": ["Let us learn One today.", "I can say One."]}, {"t": "Unit 6: Cleanliness", "w": [["Please", "🥺", "অনুগ্রহ করে"], ["Apple", "🍎", "আপেল"], ["Moon", "🌙", "চাঁদ"], ["One", "1️⃣", "এক"]], "s": ["This is Please.", "I can say Please."]}, {"t": "Unit 7: Save Our Water", "w": [["Dog", "🐶", "কুকুর"], ["Flower", "🌸", "ফুল"], ["Sit", "🪑", "বসো"], ["Mother", "👩", "মা"]], "s": ["I like Dog and Flower.", "Let us learn Dog today."]}, {"t": "Unit 8: Facts and Fables", "w": [["Tree", "🌳", "গাছ"], ["Three", "3️⃣", "তিন"], ["Family", "👨‍👩‍👧", "পরিবার"], ["Hello", "👋", "হ্যালো"]], "s": ["This is Tree.", "Let us learn Tree today."]}]}, {"name": "প্রাথমিক গণিত", "icon": "🔢", "color": "#2ec27e", "kind": "math", "desc": "গুণ-ভাগ, ভগ্নাংশ, পরিমাপ আর জ্যামিতি", "lessons": [{"t": "সংখ্যা", "w": [["সংখ্যা", "🔢", "গণনার চিহ্ন"], ["গণনা", "🧮", "গুনে দেখা"], ["স্থানীয় মান", "🏠", "অঙ্কের জায়গার মান"], ["দিন", "📅", "সাত দিনে সপ্তাহ"]], "s": ["সংখ্যা আর গণনা গণিতের মজার বিষয়।", "সংখ্যা করতে আমার খুব মজা লাগে।"]}, {"t": "যোগ", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["একক", "1️⃣", "এক এক করে"], ["গণনা", "🧮", "গুনে দেখা"]], "s": ["যোগ আর যোগফল গণিতের মজার বিষয়।", "যোগ করতে আমার খুব মজা লাগে।"]}, {"t": "বিয়োগ", "w": [["বিয়োগ", "➖", "কমিয়ে ফেলা"], ["বিয়োগফল", "🟰", "বিয়োগের উত্তর"], ["বিজোড়", "☝️", "একা একা"], ["দশক", "🔟", "দশের দল"]], "s": ["বিয়োগ আর বিয়োগফল গণিতের মজার বিষয়।", "আজ আমরা বিয়োগ শিখবো।"]}, {"t": "যোগ ও বিয়োগের সম্পর্ক", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["আকার", "🔺", "আকৃতি"], ["লম্বা", "📏", "দৈর্ঘ্য বেশি"]], "s": ["গুনে গুনে যোগ বের করি।", "যোগ আর যোগফল গণিতের মজার বিষয়।"]}, {"t": "গুণ", "w": [["গুণ", "✖️", "বারবার যোগ"], ["নামতা", "🔢", "গুণের ছক"], ["স্থানীয় মান", "🏠", "অঙ্কের জায়গার মান"], ["দিন", "📅", "সাত দিনে সপ্তাহ"]], "s": ["আজ আমরা গুণ শিখবো।", "গুণ করতে আমার খুব মজা লাগে।"]}, {"t": "ভাগ", "w": [["ভাগ", "➗", "সমান ভাগ"], ["ভাগফল", "🟰", "ভাগের উত্তর"], ["একক", "1️⃣", "এক এক করে"], ["যোগ", "➕", "মিলিয়ে বাড়ানো"]], "s": ["আজ আমরা ভাগ শিখবো।", "ভাগ করতে আমার খুব মজা লাগে।"]}, {"t": "গুণ ও ভাগের সম্পর্ক", "w": [["গুণ", "✖️", "বারবার যোগ"], ["নামতা", "🔢", "গুণের ছক"], ["বড়ো", "🐘", "আকারে বেশি"], ["বর্গ", "🟦", "চার সমান বাহু"]], "s": ["গুণ করতে আমার খুব মজা লাগে।", "গুনে গুনে গুণ বের করি।"]}, {"t": "যোগ, বিয়োগ, গুণ ও ভাগসংক্রান্ত সমস্যা", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["শতক", "💯", "শতের দল"], ["বিয়োগ", "➖", "কমিয়ে ফেলা"]], "s": ["গুনে গুনে যোগ বের করি।", "যোগ আর যোগফল গণিতের মজার বিষয়।"]}, {"t": "ভগ্নাংশ", "w": [["ভগ্নাংশ", "🧩", "অংশ"], ["অর্ধেক", "🍰", "দুই ভাগের এক"], ["পরিমাপ", "📏", "মাপা"], ["নামতা", "🔢", "গুণের ছক"]], "s": ["গুনে গুনে ভগ্নাংশ বের করি।", "ভগ্নাংশ আর অর্ধেক গণিতের মজার বিষয়।"]}, {"t": "বাংলাদেশি মুদ্রা", "w": [["টাকা", "💵", "বাংলাদেশি মুদ্রা"], ["পয়সা", "🪙", "ছোটো মুদ্রা"], ["লক্ষ", "🔢", "১০০০০০"], ["মাস", "📆", "বছরের ভাগ"]], "s": ["টাকা আর পয়সা গণিতের মজার বিষয়।", "আজ আমরা টাকা শিখবো।"]}, {"t": "পরিমাপ", "w": [["মিটার", "📏", "দৈর্ঘ্যের একক"], ["কিলোগ্রাম", "⚖️", "ওজনের একক"], ["মাস", "📆", "বছরের ভাগ"], ["বড়ো", "🐘", "আকারে বেশি"]], "s": ["মিটার আর কিলোগ্রাম গণিতের মজার বিষয়।", "গুনে গুনে মিটার বের করি।"]}, {"t": "জ্যামিতি", "w": [["ত্রিভুজ", "🔺", "তিন বাহু"], ["বর্গ", "🟦", "চার বাহু"], ["বৃত্ত", "⭕", "গোল"], ["যোগ", "➕", "মিলিয়ে বাড়ানো"]], "s": ["ত্রিভুজ করতে আমার খুব মজা লাগে।", "গুনে গুনে ত্রিভুজ বের করি।"]}, {"t": "উপাত্ত সংগ্রহ ও বিন্যস্তকরণ", "w": [["উপাত্ত", "📊", "তথ্য"], ["তালিকা", "📋", "সাজানো তথ্য"], ["টাকা", "💵", "মুদ্রা"], ["কোণ", "📐", "দুই রেখার মিলন"]], "s": ["উপাত্ত করতে আমার খুব মজা লাগে।", "উপাত্ত আর তালিকা গণিতের মজার বিষয়।"]}]}, {"name": "প্রাথমিক বিজ্ঞান", "icon": "🔬", "color": "#14b8c4", "kind": "science", "desc": "উদ্ভিদ, প্রাণী, পানি, মাটি আর সূর্যের জগৎ", "lessons": [{"t": "উদ্ভিদ পরিচিতি", "w": [["উদ্ভিদ", "🌱", "গাছপালা"], ["পাতা", "🍃", "গাছের অংশ"], ["ফুল", "🌸", "ফোটে"], ["তাপ", "🔥", "গরম"]], "s": ["উদ্ভিদ আর পাতা প্রকৃতির অংশ।", "আজ আমরা উদ্ভিদ সম্পর্কে জানবো।"]}, {"t": "প্রাণী পরিচিতি", "w": [["প্রাণী", "🦁", "জীবজন্তু"], ["পাখি", "🐦", "উড়ে"], ["মাছ", "🐠", "পানিতে"], ["যোগাযোগ", "📞", "খবর আদান-প্রদান"]], "s": ["আজ আমরা প্রাণী সম্পর্কে জানবো।", "প্রাণী আমাদের জীবনে খুব দরকারি।"]}, {"t": "সুস্বাস্থ্যের জন্য খাদ্য", "w": [["খাদ্য", "🍚", "খাবার"], ["ভাত", "🍚", "প্রধান খাবার"], ["সবজি", "🥦", "পুষ্টিকর"], ["ধাক্কা", "👋", "ঠেলা"]], "s": ["খাদ্য আর ভাত প্রকৃতির অংশ।", "আজ আমরা খাদ্য সম্পর্কে জানবো।"]}, {"t": "পদার্থ", "w": [["পদার্থ", "🧊", "জিনিস"], ["কঠিন", "🪨", "শক্ত"], ["তরল", "💧", "বয়ে যায়"], ["স্বাস্থ্য", "💪", "শরীর ভালো থাকা"]], "s": ["পদার্থ আমাদের চারপাশে আছে।", "আজ আমরা পদার্থ সম্পর্কে জানবো।"]}, {"t": "শক্তি", "w": [["শক্তি", "⚡", "কাজের ক্ষমতা"], ["বিদ্যুৎ", "🔌", "শক্তির রূপ"], ["চাকা", "🛞", "ঘোরে"], ["পানি", "💧", "জল"]], "s": ["শক্তি আর বিদ্যুৎ প্রকৃতির অংশ।", "শক্তি আমাদের চারপাশে আছে।"]}, {"t": "বস্তুর ওপর বলের প্রভাব", "w": [["বল", "💪", "ধাক্কা বা টান"], ["ধাক্কা", "👋", "ঠেলা"], ["মাছ", "🐠", "জলজ প্রাণী"], ["চুম্বক", "🧲", "লোহা টানে"]], "s": ["বল আর ধাক্কা প্রকৃতির অংশ।", "আজ আমরা বল সম্পর্কে জানবো।"]}, {"t": "পানি", "w": [["পানি", "💧", "জল"], ["নদী", "🏞️", "পানির ধারা"], ["বৃষ্টি", "🌧️", "আকাশের পানি"], ["খাদ্য", "🍚", "খাবার"]], "s": ["আজ আমরা পানি সম্পর্কে জানবো।", "পানি আমাদের জীবনে খুব দরকারি।"]}, {"t": "মাটি", "w": [["মাটি", "🪨", "ভূমি"], ["ফসল", "🌾", "মাটিতে জন্মে"], ["সূর্য", "☀️", "আলো ও তাপ"], ["কাণ্ড", "🌿", "গাছের ডালপালা"]], "s": ["মাটি আমাদের জীবনে খুব দরকারি।", "মাটি আর ফসল প্রকৃতির অংশ।"]}, {"t": "জীবনের জন্য সূর্য", "w": [["সূর্য", "☀️", "আলো ও তাপ"], ["ছায়া", "👤", "আলোর আড়াল"], ["মাছ", "🐠", "জলজ প্রাণী"], ["চুম্বক", "🧲", "লোহা টানে"]], "s": ["সূর্য আমাদের চারপাশে আছে।", "আজ আমরা সূর্য সম্পর্কে জানবো।"]}, {"t": "প্রযুক্তির সঙ্গে পরিচয়", "w": [["প্রযুক্তি", "💻", "যন্ত্রের কৌশল"], ["কম্পিউটার", "🖥️", "তথ্যের যন্ত্র"], ["কাণ্ড", "🌿", "গাছের ডালপালা"], ["তাপ", "🔥", "গরম"]], "s": ["প্রযুক্তি আমাদের জীবনে খুব দরকারি।", "আজ আমরা প্রযুক্তি সম্পর্কে জানবো।"]}, {"t": "তথ্য ও যোগাযোগ", "w": [["যোগ", "➕", "মিলিয়ে বাড়ানো"], ["যোগফল", "🟰", "যোগের উত্তর"], ["মোবাইল", "📱", "কথা বলার যন্ত্র"], ["খেলনা", "🧸", "খেলার জিনিস"]], "s": ["যোগ আর যোগফল প্রকৃতির অংশ।", "আজ আমরা যোগ সম্পর্কে জানবো।"]}]}, {"name": "বাংলাদেশ ও বিশ্বপরিচয়", "icon": "🌍", "color": "#f97316", "kind": "bgs", "desc": "আমাদের দেশ, পরিবেশ, ইতিহাস আর সংস্কৃতি", "lessons": [{"t": "আমাদের পরিবেশ", "w": [["পরিবেশ", "🌍", "চারপাশ"], ["গাছ", "🌳", "পরিবেশের বন্ধু"], ["দায়িত্ব", "✅", "কর্তব্য"], ["মহাসাগর", "🌊", "বড় সাগর"]], "s": ["আজ আমরা পরিবেশ সম্পর্কে জানবো।", "পরিবেশ আমাদের সবার জন্য গুরুত্বপূর্ণ।"]}, {"t": "আমরা সবাই মানুষ", "w": [["ভাষা", "🗣️", "বাংলা"], ["জেলে", "🎣", "মাছ ধরেন"], ["পূজা", "🪔", "হিন্দু উৎসব"], ["আগুন", "🔥", "সাবধানে"]], "s": ["ভাষা আমাদের দেশের সম্পদ।", "আজ আমরা ভাষা সম্পর্কে জানবো।"]}, {"t": "আমাদের চার নেতা", "w": [["জেলে", "🎣", "মাছ ধরেন"], ["পূজা", "🪔", "হিন্দু উৎসব"], ["আগুন", "🔥", "সাবধানে"], ["শহিদ", "🌹", "আত্মত্যাগী"]], "s": ["জেলে আমাদের দেশের সম্পদ।", "জেলে আমাদের সবার জন্য গুরুত্বপূর্ণ।"]}, {"t": "আমাদের ইতিহাস", "w": [["ইতিহাস", "📜", "অতীতের কথা"], ["শহিদ", "🌹", "আত্মত্যাগী"], ["ভাষা", "🗣️", "বাংলা"], ["জেলে", "🎣", "মাছ ধরেন"]], "s": ["আজ আমরা ইতিহাস সম্পর্কে জানবো।", "আমি আমার ইতিহাস ভালোবাসি।"]}, {"t": "আমাদের সংস্কৃতি", "w": [["সংস্কৃতি", "🎭", "আচার-উৎসব"], ["গান", "🎶", "সুর"], ["মহাদেশ", "🌏", "বড় ভূখণ্ড"], ["সততা", "🤝", "সত্য বলা"]], "s": ["সংস্কৃতি আমাদের দেশের সম্পদ।", "সংস্কৃতি আমাদের সবার জন্য গুরুত্বপূর্ণ।"]}, {"t": "মহাদেশ ও মহাসাগর", "w": [["মহাদেশ", "🌏", "বড় ভূখণ্ড"], ["মহাসাগর", "🌊", "বড় সাগর"], ["মানচিত্র", "🗺️", "জায়গার ছবি"], ["ফসল", "🌾", "ধান গম"]], "s": ["মহাদেশ আমাদের দেশের সম্পদ।", "আমি আমার মহাদেশ ভালোবাসি।"]}, {"t": "পরিবার ও বিদ্যালয়ে শিশুর ভূমিকা", "w": [["মা", "👩", "জননী"], ["বাবা", "👨", "পিতা"], ["ভাই", "👦", "সহোদর"], ["বোন", "👧", "সহোদরা"]], "s": ["মা আমাদের সবার জন্য গুরুত্বপূর্ণ।", "আজ আমরা মা সম্পর্কে জানবো।"]}, {"t": "শিশু অধিকার ও নিরাপত্তা", "w": [["কারচিহ্ন", "✍️", "বর্ণের চিহ্ন"], ["শব্দ", "💬", "কথার একক"], ["টাকা", "💵", "মুদ্রা"], ["সম্মান", "🙏", "মর্যাদা"]], "s": ["কারচিহ্ন আমাদের সবার জন্য গুরুত্বপূর্ণ।", "আজ আমরা কারচিহ্ন সম্পর্কে জানবো।"]}, {"t": "নৈতিক ও মানবিক গুণ", "w": [["গুণ", "✖️", "বারবার যোগ"], ["নামতা", "🔢", "গুণের ছক"], ["নিয়ম", "📋", "বিধি"], ["পরিবেশ", "🌍", "চারপাশ"]], "s": ["গুণ আমাদের দেশের সম্পদ।", "আজ আমরা গুণ সম্পর্কে জানবো।"]}, {"t": "আমাদের দেশ", "w": [["আগুন", "🔥", "সাবধানে"], ["শহিদ", "🌹", "আত্মত্যাগী"], ["পরিবার", "👨‍👩‍👧", "আপনজন"], ["মানচিত্র", "🗺️", "জায়গার ছবি"]], "s": ["আমি আমার আগুন ভালোবাসি।", "আগুন আমাদের দেশের সম্পদ।"]}, {"t": "বিভিন্ন পেশা", "w": [["কৃষক", "🧑‍🌾", "ফসল ফলান"], ["শিক্ষক", "👩‍🏫", "শেখান"], ["ডাক্তার", "🧑‍⚕️", "চিকিৎসা করেন"], ["ভাষা", "🗣️", "বাংলা"]], "s": ["কৃষক আমাদের সবার জন্য গুরুত্বপূর্ণ।", "আজ আমরা কৃষক সম্পর্কে জানবো।"]}, {"t": "টাকার ব্যবহার", "w": [["টাকা", "💵", "মুদ্রা"], ["সঞ্চয়", "🐷", "জমিয়ে রাখা"], ["নিয়ম", "📋", "বিধি"], ["পরিবেশ", "🌍", "চারপাশ"]], "s": ["আমি আমার টাকা ভালোবাসি।", "টাকা আমাদের দেশের সম্পদ।"]}, {"t": "জরুরি পরিস্থিতি মোকাবিলা", "w": [["বন্যা", "🌊", "পানির বিপদ"], ["আগুন", "🔥", "সাবধান"], ["ভূমিকম্প", "🌍", "মাটি কাঁপে"], ["স্বাধীনতা", "🕊️", "মুক্তি"]], "s": ["আমি আমার বন্যা ভালোবাসি।", "বন্যা আমাদের দেশের সম্পদ।"]}]}, {"name": "ইসলাম শিক্ষা", "icon": "🕌", "color": "#0d9488", "kind": "religion", "desc": "ঈমান, ইবাদত, আখলাক আর নবি-রাসুলের জীবন", "lessons": [{"t": "আকাইদ (ঈমান ও তাওহিদ)", "w": [["ঈমান", "🌟", "বিশ্বাস"], ["তাওহিদ", "☝️", "আল্লাহ এক"], ["দেশপ্রেম", "🇧🇩", "দেশকে ভালোবাসা"], ["পরিচ্ছন্নতা", "🧼", "পরিষ্কার থাকা"]], "s": ["আমরা সবাই ঈমান মেনে চলবো।", "আজ আমরা ঈমান সম্পর্কে শিখবো।"]}, {"t": "ইবাদত", "w": [["সালাত", "🕌", "নামাজ"], ["ওযু", "💧", "পবিত্রতা"], ["দয়া", "❤️", "মমতা"], ["পরিবার", "👨‍👩‍👧", "আপনজন"]], "s": ["আমরা সবাই সালাত মেনে চলবো।", "সালাত মানুষকে ভালো করে।"]}, {"t": "আখলাক", "w": [["আখলাক", "🌸", "সুন্দর চরিত্র"], ["সত্য", "✅", "ঠিক কথা"], ["দয়া", "❤️", "মমতা"], ["পরিবার", "👨‍👩‍👧", "আপনজন"]], "s": ["আখলাক মানুষকে ভালো করে।", "আজ আমরা আখলাক সম্পর্কে শিখবো।"]}, {"t": "কুরআন মজিদ শিক্ষা", "w": [["কুরআন মজিদ", "📖", "পবিত্র গ্রন্থ"], ["তিলাওয়াত", "🎵", "পাঠ করা"], ["পথ", "🛤️", "রাস্তা"], ["সততা", "🤝", "সৎ থাকা"]], "s": ["কুরআন মজিদ আমাদের জীবনে খুব গুরুত্বপূর্ণ।", "কুরআন মজিদ মানুষকে ভালো করে।"]}, {"t": "নবি-রাসুলগণের পরিচয় ও জীবন আদর্শ", "w": [["নবি-রাসুল", "🌙", "আল্লাহর বার্তাবাহক"], ["আদর্শ", "⭐", "অনুকরণীয়"], ["ক্ষমা", "🕊️", "মাফ করা"], ["শান্তি", "☮️", "মিলেমিশে থাকা"]], "s": ["আমরা সবাই নবি-রাসুল মেনে চলবো।", "নবি-রাসুল আমাদের জীবনে খুব গুরুত্বপূর্ণ।"]}]}, {"name": "হিন্দুধর্ম শিক্ষা", "icon": "🪔", "color": "#d97706", "kind": "religion", "desc": "স্রষ্টা, উপাসনা, নৈতিক গুণ আর দেশপ্রেম", "lessons": [{"t": "স্রষ্টা ও সৃষ্টি এবং উপাসনা ও প্রার্থনা", "w": [["উপাসনা", "🙏", "প্রার্থনা"], ["স্রষ্টা", "🌟", "সৃষ্টিকর্তা"], ["সুখ", "😊", "আনন্দ"], ["ভালোবাসা", "💖", "মমতা"]], "s": ["উপাসনা মানুষকে ভালো করে।", "আজ আমরা উপাসনা সম্পর্কে শিখবো।"]}, {"t": "আদর্শ জীবনচরিত", "w": [["বন্ধু", "🧑‍🤝‍🧑", "সাথি"], ["সম্মান", "🙏", "মর্যাদা দেওয়া"], ["প্রকৃতি", "🌳", "গাছপালা নদী"], ["পরোপকার", "💝", "অন্যের উপকার"]], "s": ["বন্ধু আমাদের জীবনে খুব গুরুত্বপূর্ণ।", "আমরা সবাই বন্ধু মেনে চলবো।"]}, {"t": "নৈতিক ও মানবিক গুণাবলি", "w": [["গুণ", "✖️", "বারবার যোগ"], ["নামতা", "🔢", "গুণের ছক"], ["ধর্মগ্রন্থ", "📖", "পবিত্র বই"], ["সেবা", "🤝", "যত্ন করা"]], "s": ["আমরা সবাই গুণ মেনে চলবো।", "গুণ মানুষকে ভালো করে।"]}, {"t": "ধর্মগ্রন্থ, পূজা-পার্বণ ও ধর্মীয় উৎসব এবং শান্তিপূর্ণ সহাবস্থান", "w": [["উৎসব", "🎉", "আনন্দের দিন"], ["মেলা", "🎡", "জমায়েত"], ["দয়া", "❤️", "মমতা"], ["পরিবার", "👨‍👩‍👧", "আপনজন"]], "s": ["আজ আমরা উৎসব সম্পর্কে শিখবো।", "আমরা সবাই উৎসব মেনে চলবো।"]}, {"t": "প্রকৃতি ও পরিবেশ এবং দেশপ্রেম", "w": [["পরিবেশ", "🌍", "চারপাশ"], ["গাছ", "🌳", "পরিবেশের বন্ধু"], ["সুখ", "😊", "আনন্দ"], ["ভালোবাসা", "💖", "মমতা"]], "s": ["আজ আমরা পরিবেশ সম্পর্কে শিখবো।", "পরিবেশ মানুষকে ভালো করে।"]}]}]}];
+const AUDIO_MAP={"আজ আমরা গল্প নিয়ে মজার গল্প শুনবো।": ["sprite-play.mp3", 0.0, 3.76], "আজ আমরা বল নিয়ে মজার গল্প শুনবো।": ["sprite-play.mp3", 4.01, 7.3], "আমার ছবিতে প্রজাপতি আর তুলি আছে।": ["sprite-play.mp3", 7.55, 11.06], "আমার ছবিতে মুখ আর ঘুড়ি আছে।": ["sprite-play.mp3", 11.31, 14.43], "আমার ছবিতে মেঘ আর দাগ আছে।": ["sprite-play.mp3", 14.68, 17.69], "আমার ছবিতে রং আর সূর্য আছে।": ["sprite-play.mp3", 17.94, 21.44], "আমার ছবিতে লাল আর নীল আছে।": ["sprite-play.mp3", 21.69, 24.73], "আমার ছবিতে সূর্য আর ছায়া আছে।": ["sprite-play.mp3", 24.98, 28.24], "আমি দাগ আঁকতে পারি।": ["sprite-play.mp3", 28.49, 30.69], "আমি হাত আঁকতে পারি।": ["sprite-play.mp3", 30.94, 32.97], "কলা": ["sprite-play.mp3", 33.22, 33.86], "খেলা": ["sprite-play.mp3", 34.11, 34.84], "গল্প": ["sprite-play.mp3", 35.09, 35.98], "গল্প আর চরিত্র আমাদের খুব প্রিয়।": ["sprite-play.mp3", 36.23, 39.48], "গল্প শুনে আমরা কলা শিখলাম।": ["sprite-play.mp3", 39.73, 42.48], "গল্প শুনে আমরা প্রজাপতি শিখলাম।": ["sprite-play.mp3", 42.73, 45.65], "গল্প শুনে আমরা বন্ধু শিখলাম।": ["sprite-play.mp3", 45.9, 48.73], "গাছ": ["sprite-play.mp3", 48.98, 50.04], "ঘুড়ি": ["sprite-play.mp3", 50.29, 51.02], "চরিত্র": ["sprite-play.mp3", 51.27, 52.08], "চাঁদ": ["sprite-play.mp3", 52.33, 53.06], "চোখ": ["sprite-play.mp3", 53.31, 54.12], "ছবিতে গল্প দেখা যাচ্ছে।": ["sprite-play.mp3", 54.37, 57.03], "ছবিতে বল দেখা যাচ্ছে।": ["sprite-play.mp3", 57.28, 59.61], "ছায়া": ["sprite-play.mp3", 59.86, 60.71], "তুলি": ["sprite-play.mp3", 60.96, 61.52], "দাগ": ["sprite-play.mp3", 61.77, 62.71], "দাগ দিয়ে সুন্দর ছবি হয়।": ["sprite-play.mp3", 62.96, 65.37], "ধাক্কা": ["sprite-play.mp3", 65.62, 66.55], "নদী": ["sprite-play.mp3", 66.8, 67.61], "নীল": ["sprite-play.mp3", 67.86, 68.72], "পাখি": ["sprite-play.mp3", 68.97, 69.61], "পেনসিল": ["sprite-play.mp3", 69.86, 70.71], "প্রজাপতি": ["sprite-play.mp3", 70.96, 72.07], "প্রজাপতি দিয়ে সুন্দর ছবি হয়।": ["sprite-play.mp3", 72.32, 75.02], "বই": ["sprite-play.mp3", 75.27, 76.13], "বন্ধু": ["sprite-play.mp3", 76.38, 77.35], "বল": ["sprite-play.mp3", 77.6, 78.33], "বল আর ধাক্কা আমাদের খুব প্রিয়।": ["sprite-play.mp3", 78.58, 81.83], "বাড়ি": ["sprite-play.mp3", 82.08, 83.02], "বাবা": ["sprite-play.mp3", 83.27, 84.04], "বিড়াল": ["sprite-play.mp3", 84.29, 85.23], "মুখ": ["sprite-play.mp3", 85.48, 86.37], "মেঘ": ["sprite-play.mp3", 86.62, 87.52], "মেঘ দিয়ে সুন্দর ছবি হয়।": ["sprite-play.mp3", 87.77, 90.35], "রং": ["sprite-play.mp3", 90.6, 91.49], "রং দিয়ে মুখ সাজাই।": ["sprite-play.mp3", 91.74, 93.69], "রং দিয়ে সুন্দর ছবি হয়।": ["sprite-play.mp3", 93.94, 96.35], "রেলগাড়ি": ["sprite-play.mp3", 96.6, 97.62], "লাল": ["sprite-play.mp3", 97.87, 98.6], "লাল দিয়ে সুন্দর ছবি হয়।": ["sprite-play.mp3", 98.85, 101.51], "সবুজ": ["sprite-play.mp3", 101.76, 102.91], "সিংহ": ["sprite-play.mp3", 103.16, 104.05], "সূর্য": ["sprite-play.mp3", 104.3, 105.2], "সূর্য দিয়ে সুন্দর ছবি হয়।": ["sprite-play.mp3", 105.45, 107.9], "হলুদ": ["sprite-play.mp3", 108.15, 109.05], "হাত": ["sprite-play.mp3", 109.3, 110.11], "হাত দিয়ে সুন্দর ছবি হয়।": ["sprite-play.mp3", 110.36, 112.77], "হাতি": ["sprite-play.mp3", 113.02, 113.83], "আজ আমরা বল শিখবো।": ["sprite-nursery.mp3", 0.0, 2.41], "আজ আমরা লাল শিখবো।": ["sprite-nursery.mp3", 2.66, 5.2], "আমার ছবিতে তারা আর রঙধনু আছে।": ["sprite-nursery.mp3", 5.45, 9.21], "আমার ছবিতে দাগ আর পাখি আছে।": ["sprite-nursery.mp3", 9.46, 12.41], "আমার ছবিতে নৌকা আর মেঘ আছে।": ["sprite-nursery.mp3", 12.66, 15.96], "আমার ছবিতে সংখ্যা আর গণনা আছে।": ["sprite-nursery.mp3", 16.21, 19.71], "আমি কারচিহ্ন চিনি।": ["sprite-nursery.mp3", 19.96, 21.91], "আমি ছাগল চিনি।": ["sprite-nursery.mp3", 22.16, 23.86], "আমি তারা আঁকতে পারি।": ["sprite-nursery.mp3", 24.11, 26.35], "আমি নৌকা আঁকতে পারি।": ["sprite-nursery.mp3", 26.6, 28.97], "আমি পাখি আঁকতে পারি।": ["sprite-nursery.mp3", 29.22, 31.63], "আমি পাখি চিনি।": ["sprite-nursery.mp3", 31.88, 33.53], "আমি ফুল আঁকতে পারি।": ["sprite-nursery.mp3", 33.78, 35.94], "আমি বল চিনি।": ["sprite-nursery.mp3", 36.19, 38.01], "আমি বাস চিনি।": ["sprite-nursery.mp3", 38.26, 40.08], "আমি মা চিনি।": ["sprite-nursery.mp3", 40.33, 42.15], "আমি মুখ আঁকতে পারি।": ["sprite-nursery.mp3", 42.4, 44.73], "আমি রং চিনি।": ["sprite-nursery.mp3", 44.98, 46.76], "কলম": ["sprite-nursery.mp3", 47.01, 47.69], "কাগজ": ["sprite-nursery.mp3", 47.94, 48.88], "কারচিহ্ন": ["sprite-nursery.mp3", 49.13, 50.24], "কারচিহ্ন আর শব্দ আমার প্রিয়।": ["sprite-nursery.mp3", 50.49, 53.28], "গণনা": ["sprite-nursery.mp3", 53.53, 54.46], "গান": ["sprite-nursery.mp3", 54.71, 55.57], "ছাগল": ["sprite-nursery.mp3", 55.82, 56.63], "ছাগল আর চাঁদ আমার প্রিয়।": ["sprite-nursery.mp3", 56.88, 59.67], "ঠিকানা": ["sprite-nursery.mp3", 59.92, 60.77], "তারা": ["sprite-nursery.mp3", 61.02, 61.74], "দেখো, এটা নাম।": ["sprite-nursery.mp3", 61.99, 64.53], "দেখো, এটা পাখি।": ["sprite-nursery.mp3", 64.78, 66.69], "দেখো, এটা বাস।": ["sprite-nursery.mp3", 66.94, 69.05], "দেখো, এটা রং।": ["sprite-nursery.mp3", 69.3, 71.76], "দেখো, এটা সংখ্যা।": ["sprite-nursery.mp3", 72.01, 74.46], "নাম": ["sprite-nursery.mp3", 74.71, 75.48], "নাম আর ঠিকানা আমার প্রিয়।": ["sprite-nursery.mp3", 75.73, 78.52], "নৌকা": ["sprite-nursery.mp3", 78.77, 79.75], "পরিবার": ["sprite-nursery.mp3", 80.0, 80.93], "ফল": ["sprite-nursery.mp3", 81.18, 81.95], "ফুল": ["sprite-nursery.mp3", 82.2, 83.01], "বর্ণ": ["sprite-nursery.mp3", 83.26, 84.16], "বাস": ["sprite-nursery.mp3", 84.41, 85.26], "বোন": ["sprite-nursery.mp3", 85.51, 86.41], "ভাই": ["sprite-nursery.mp3", 86.66, 87.42], "মা": ["sprite-nursery.mp3", 87.67, 88.36], "মা আর বাবা আমার প্রিয়।": ["sprite-nursery.mp3", 88.61, 91.23], "মুখ দিয়ে সুন্দর ছবি হয়।": ["sprite-nursery.mp3", 91.48, 93.97], "মুরগি": ["sprite-nursery.mp3", 94.22, 95.16], "রং দিয়ে পাখি সাজাই।": ["sprite-nursery.mp3", 95.41, 97.65], "রং দিয়ে ফুল সাজাই।": ["sprite-nursery.mp3", 97.9, 100.1], "রঙধনু": ["sprite-nursery.mp3", 100.35, 101.42], "রিকশা": ["sprite-nursery.mp3", 101.67, 102.48], "লাল আর নীল আমার প্রিয়।": ["sprite-nursery.mp3", 102.73, 105.27], "শব্দ": ["sprite-nursery.mp3", 105.52, 106.33], "সংখ্যা": ["sprite-nursery.mp3", 106.58, 107.64], "সংখ্যা আর গণনা আমার প্রিয়।": ["sprite-nursery.mp3", 107.89, 110.85], "সংখ্যা দিয়ে সুন্দর ছবি হয়।": ["sprite-nursery.mp3", 111.1, 113.93], "সাইকেল": ["sprite-nursery.mp3", 114.18, 115.12], "Bird": ["sprite-class1.mp3", 0.0, 0.85], "Blue": ["sprite-class1.mp3", 1.1, 1.79], "Book": ["sprite-class1.mp3", 2.04, 2.85], "Clean": ["sprite-class1.mp3", 3.1, 3.99], "Close": ["sprite-class1.mp3", 4.24, 5.26], "Day": ["sprite-class1.mp3", 5.51, 6.11], "Family": ["sprite-class1.mp3", 6.36, 7.3], "Fish": ["sprite-class1.mp3", 7.55, 8.45], "Flower": ["sprite-class1.mp3", 8.7, 9.63], "Friend": ["sprite-class1.mp3", 9.88, 10.61], "Good morning": ["sprite-class1.mp3", 10.86, 12.22], "Goodbye": ["sprite-class1.mp3", 12.47, 13.41], "Green": ["sprite-class1.mp3", 13.66, 14.59], "Hello": ["sprite-class1.mp3", 14.84, 15.53], "I can say Book.": ["sprite-class1.mp3", 15.78, 17.68], "I can say Family.": ["sprite-class1.mp3", 17.93, 20.17], "I can say Green.": ["sprite-class1.mp3", 20.42, 22.41], "I can say One.": ["sprite-class1.mp3", 22.66, 24.86], "I can say School.": ["sprite-class1.mp3", 25.11, 27.19], "I can say Sun.": ["sprite-class1.mp3", 27.44, 29.51], "I can say Three.": ["sprite-class1.mp3", 29.76, 31.67], "I can say Tree.": ["sprite-class1.mp3", 31.92, 33.7], "I like Moon and One.": ["sprite-class1.mp3", 33.95, 36.48], "I like Pen and Sun.": ["sprite-class1.mp3", 36.73, 39.02], "I like Tree and Three.": ["sprite-class1.mp3", 39.27, 41.76], "Let us learn Book today.": ["sprite-class1.mp3", 42.01, 44.76], "Let us learn Family today.": ["sprite-class1.mp3", 45.01, 47.84], "Let us learn Flower today.": ["sprite-class1.mp3", 48.09, 50.8], "Let us learn Green today.": ["sprite-class1.mp3", 51.05, 53.75], "Let us learn Moon today.": ["sprite-class1.mp3", 54.0, 56.83], "Let us learn Sun today.": ["sprite-class1.mp3", 57.08, 59.45], "Let us learn Tree today.": ["sprite-class1.mp3", 59.7, 62.07], "Let us learn Water today.": ["sprite-class1.mp3", 62.32, 65.03], "Listen": ["sprite-class1.mp3", 65.28, 66.05], "Look": ["sprite-class1.mp3", 66.3, 67.02], "Moon": ["sprite-class1.mp3", 67.27, 68.21], "Mother": ["sprite-class1.mp3", 68.46, 69.27], "Night": ["sprite-class1.mp3", 69.52, 70.5], "One": ["sprite-class1.mp3", 70.75, 71.64], "Open": ["sprite-class1.mp3", 71.89, 72.58], "Pen": ["sprite-class1.mp3", 72.83, 73.6], "Red": ["sprite-class1.mp3", 73.85, 74.7], "School": ["sprite-class1.mp3", 74.95, 75.72], "Sit": ["sprite-class1.mp3", 75.97, 76.82], "Stand": ["sprite-class1.mp3", 77.07, 78.09], "Sun": ["sprite-class1.mp3", 78.34, 79.15], "This is Book.": ["sprite-class1.mp3", 79.4, 81.01], "This is Flower.": ["sprite-class1.mp3", 81.26, 83.25], "This is One.": ["sprite-class1.mp3", 83.5, 85.16], "This is Pen.": ["sprite-class1.mp3", 85.41, 87.1], "This is School.": ["sprite-class1.mp3", 87.35, 89.38], "This is Three.": ["sprite-class1.mp3", 89.63, 91.46], "This is Tree.": ["sprite-class1.mp3", 91.71, 93.61], "This is Water.": ["sprite-class1.mp3", 93.86, 96.1], "Three": ["sprite-class1.mp3", 96.35, 96.87], "Tree": ["sprite-class1.mp3", 97.12, 97.89], "Two": ["sprite-class1.mp3", 98.14, 98.7], "Water": ["sprite-class1.mp3", 98.95, 99.71], "অর্ধেক": ["sprite-class1.mp3", 99.96, 100.9], "আজ": ["sprite-class1.mp3", 101.15, 101.92], "আজ আমরা টাকা শিখবো।": ["sprite-class1.mp3", 102.17, 104.5], "আজ আমরা প্যাটার্ন শিখবো।": ["sprite-class1.mp3", 104.75, 107.2], "আজ আমরা বিয়োগ শিখবো।": ["sprite-class1.mp3", 107.45, 109.73], "আজ আমরা যোগ শিখবো।": ["sprite-class1.mp3", 109.98, 112.39], "আজ আমরা সংখ্যা শিখবো।": ["sprite-class1.mp3", 112.64, 114.89], "আজ দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 115.14, 117.46], "আজকের পাঠে আমরা কারচিহ্ন শিখবো।": ["sprite-class1.mp3", 117.71, 120.88], "আজকের পাঠে আমরা গল্প শিখবো।": ["sprite-class1.mp3", 121.13, 124.17], "আজকের পাঠে আমরা চাঁদ শিখবো।": ["sprite-class1.mp3", 124.42, 127.55], "আজকের পাঠে আমরা ছড়া শিখবো।": ["sprite-class1.mp3", 127.8, 130.93], "আজকের পাঠে আমরা ঠিকানা শিখবো।": ["sprite-class1.mp3", 131.18, 134.22], "আজকের পাঠে আমরা দেশ শিখবো।": ["sprite-class1.mp3", 134.47, 137.51], "আজকের পাঠে আমরা পিঁপড়া শিখবো।": ["sprite-class1.mp3", 137.76, 140.64], "আজকের পাঠে আমরা ফুল শিখবো।": ["sprite-class1.mp3", 140.89, 143.89], "আজকের পাঠে আমরা বর্ণ শিখবো।": ["sprite-class1.mp3", 144.14, 147.09], "আজকের পাঠে আমরা বল শিখবো।": ["sprite-class1.mp3", 147.34, 150.18], "আজকের পাঠে আমরা বাজার শিখবো।": ["sprite-class1.mp3", 150.43, 153.59], "আজকের পাঠে আমরা বাড়ি শিখবো।": ["sprite-class1.mp3", 153.84, 156.51], "আজকের পাঠে আমরা বিকাল শিখবো।": ["sprite-class1.mp3", 156.76, 159.76], "আজকের পাঠে আমরা লাল শিখবো।": ["sprite-class1.mp3", 160.01, 163.05], "আজকের পাঠে আমরা শব্দ শিখবো।": ["sprite-class1.mp3", 163.3, 166.22], "আজকের পাঠে আমরা সকাল শিখবো।": ["sprite-class1.mp3", 166.47, 169.42], "আমি আজ ভালোবাসি।": ["sprite-class1.mp3", 169.67, 171.87], "আমি কারচিহ্ন ভালোবাসি।": ["sprite-class1.mp3", 172.12, 174.28], "আমি গাছ ভালোবাসি।": ["sprite-class1.mp3", 174.53, 176.82], "আমি ছড়া ভালোবাসি।": ["sprite-class1.mp3", 177.07, 179.56], "আমি ছুটি ভালোবাসি।": ["sprite-class1.mp3", 179.81, 181.8], "আমি ট্রেন ভালোবাসি।": ["sprite-class1.mp3", 182.05, 184.25], "আমি দেশ ভালোবাসি।": ["sprite-class1.mp3", 184.5, 186.74], "আমি পিঁপড়া ভালোবাসি।": ["sprite-class1.mp3", 186.99, 189.11], "আমি ফুল ভালোবাসি।": ["sprite-class1.mp3", 189.36, 191.69], "আমি বর্ণ ভালোবাসি।": ["sprite-class1.mp3", 191.94, 194.31], "আমি বাঘ ভালোবাসি।": ["sprite-class1.mp3", 194.56, 196.92], "আমি বাজার ভালোবাসি।": ["sprite-class1.mp3", 197.17, 199.21], "আমি বিদ্যালয় ভালোবাসি।": ["sprite-class1.mp3", 199.46, 201.78], "আমি ভালোবাসা ভালোবাসি।": ["sprite-class1.mp3", 202.03, 204.65], "আমি মামা ভালোবাসি।": ["sprite-class1.mp3", 204.9, 207.15], "আমি লাল ভালোবাসি।": ["sprite-class1.mp3", 207.4, 209.68], "আমি শব্দ ভালোবাসি।": ["sprite-class1.mp3", 209.93, 212.43], "আমি শহর ভালোবাসি।": ["sprite-class1.mp3", 212.68, 215.0], "আমি সংখ্যা ভালোবাসি।": ["sprite-class1.mp3", 215.25, 217.37], "আমি সহপাঠী ভালোবাসি।": ["sprite-class1.mp3", 217.62, 219.94], "আমি সোমবার ভালোবাসি।": ["sprite-class1.mp3", 220.19, 222.52], "আলো": ["sprite-class1.mp3", 222.77, 223.45], "উপাত্ত": ["sprite-class1.mp3", 223.7, 224.6], "ঋতু": ["sprite-class1.mp3", 224.85, 225.58], "একক": ["sprite-class1.mp3", 225.83, 226.68], "কবিতা": ["sprite-class1.mp3", 226.93, 227.74], "কারচিহ্ন আর শব্দ আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 227.99, 231.66], "কারচিহ্ন দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 231.91, 234.54], "কাল": ["sprite-class1.mp3", 234.79, 235.47], "কোণ": ["sprite-class1.mp3", 235.72, 236.36], "ক্রম": ["sprite-class1.mp3", 236.61, 237.34], "খাটো": ["sprite-class1.mp3", 237.59, 238.36], "খাতা": ["sprite-class1.mp3", 238.61, 239.33], "গল্প আর বন্ধু আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 239.58, 242.96], "গাছ আর ভাষা আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 243.21, 246.63], "গুনে গুনে ত্রিভুজ বের করি।": ["sprite-class1.mp3", 246.88, 249.29], "গুনে গুনে প্যাটার্ন বের করি।": ["sprite-class1.mp3", 249.54, 251.91], "গুনে গুনে বিয়োগ বের করি।": ["sprite-class1.mp3", 252.16, 254.36], "গুনে গুনে মাস বের করি।": ["sprite-class1.mp3", 254.61, 256.81], "গুনে গুনে যোগ বের করি।": ["sprite-class1.mp3", 257.06, 259.35], "গুনে গুনে সংখ্যা বের করি।": ["sprite-class1.mp3", 259.6, 261.88], "গোল": ["sprite-class1.mp3", 262.13, 262.94], "গ্রাম": ["sprite-class1.mp3", 263.19, 264.05], "চাঁদ আর ভালোবাসা আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 264.3, 267.84], "ছড়া": ["sprite-class1.mp3", 268.09, 268.82], "ছড়া আর তাল আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 269.07, 272.15], "ছড়া দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 272.4, 275.15], "ছুটি": ["sprite-class1.mp3", 275.4, 276.13], "ছুটি দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 276.38, 279.08], "জোড়": ["sprite-class1.mp3", 279.33, 280.36], "টাকা": ["sprite-class1.mp3", 280.61, 281.25], "টাকা আর পয়সা গণিতের মজার বিষয়।": ["sprite-class1.mp3", 281.5, 284.88], "ট্রেন": ["sprite-class1.mp3", 285.13, 285.81], "ট্রেন আর স্টেশন আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 286.06, 289.36], "ঠিকানা দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 289.61, 292.06], "তাল": ["sprite-class1.mp3", 292.31, 292.95], "ত্রিভুজ": ["sprite-class1.mp3", 293.2, 294.35], "ত্রিভুজ করতে আমার খুব মজা লাগে।": ["sprite-class1.mp3", 294.6, 297.51], "দিন": ["sprite-class1.mp3", 297.76, 298.45], "দেশ": ["sprite-class1.mp3", 298.7, 299.55], "নাম আর ঠিকানা আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 299.8, 303.01], "নাম দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 303.26, 306.01], "নামতা": ["sprite-class1.mp3", 306.26, 307.16], "পতাকা": ["sprite-class1.mp3", 307.41, 308.17], "পয়সা": ["sprite-class1.mp3", 308.42, 309.15], "পরিমাপ": ["sprite-class1.mp3", 309.4, 310.34], "পায়রা": ["sprite-class1.mp3", 310.59, 311.36], "পিঁপড়া": ["sprite-class1.mp3", 311.61, 312.29], "প্যাটার্ন": ["sprite-class1.mp3", 312.54, 313.31], "প্যাটার্ন করতে আমার খুব মজা লাগে।": ["sprite-class1.mp3", 313.56, 316.48], "বড়ো": ["sprite-class1.mp3", 316.73, 317.62], "বর্গ": ["sprite-class1.mp3", 317.87, 318.68], "বর্ণ আর শব্দ আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 318.93, 322.35], "বর্ণ দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 322.6, 325.22], "বল দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 325.47, 328.05], "বাক্য": ["sprite-class1.mp3", 328.3, 329.24], "বাঘ": ["sprite-class1.mp3", 329.49, 330.38], "বাঘ আর রাখাল আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 330.63, 333.72], "বাজার": ["sprite-class1.mp3", 333.97, 334.99], "বাড়ি দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 335.24, 337.65], "বিকাল": ["sprite-class1.mp3", 337.9, 338.8], "বিকাল দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 339.05, 341.71], "বিজোড়": ["sprite-class1.mp3", 341.96, 342.9], "বিদ্যালয়": ["sprite-class1.mp3", 343.15, 344.17], "বিদ্যালয় দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 344.42, 347.21], "বিয়োগ": ["sprite-class1.mp3", 347.46, 348.39], "বিয়োগ আর বিয়োগফল গণিতের মজার বিষয়।": ["sprite-class1.mp3", 348.64, 352.44], "বিয়োগ করতে আমার খুব মজা লাগে।": ["sprite-class1.mp3", 352.69, 355.78], "বিয়োগফল": ["sprite-class1.mp3", 356.03, 357.26], "বৃত্ত": ["sprite-class1.mp3", 357.51, 358.45], "বৃষ্টি": ["sprite-class1.mp3", 358.7, 359.59], "ভগ্নাংশ": ["sprite-class1.mp3", 359.84, 361.03], "ভারী": ["sprite-class1.mp3", 361.28, 362.09], "ভালোবাসা": ["sprite-class1.mp3", 362.34, 363.49], "ভালোবাসা আর রেলগাড়ি আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 363.74, 367.67], "ভাষা": ["sprite-class1.mp3", 367.92, 368.77], "ভোর": ["sprite-class1.mp3", 369.02, 369.79], "ভোর আর পাখি আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 370.04, 373.59], "ভোর দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 373.84, 376.25], "মাঠ": ["sprite-class1.mp3", 376.5, 377.43], "মামা": ["sprite-class1.mp3", 377.68, 378.58], "মামা আর বাড়ি আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 378.83, 382.17], "মাস": ["sprite-class1.mp3", 382.42, 383.35], "মাস করতে আমার খুব মজা লাগে।": ["sprite-class1.mp3", 383.6, 386.52], "মুক্তিযুদ্ধ": ["sprite-class1.mp3", 386.77, 388.0], "মুক্তিযুদ্ধ আর শহিদ আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 388.25, 391.88], "মুক্তিযুদ্ধ দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 392.13, 395.17], "যোগ": ["sprite-class1.mp3", 395.42, 396.24], "যোগ আর যোগফল গণিতের মজার বিষয়।": ["sprite-class1.mp3", 396.49, 399.95], "যোগ করতে আমার খুব মজা লাগে।": ["sprite-class1.mp3", 400.2, 403.24], "যোগফল": ["sprite-class1.mp3", 403.49, 404.68], "রাখাল": ["sprite-class1.mp3", 404.93, 405.87], "রেখা": ["sprite-class1.mp3", 406.12, 406.84], "লক্ষ": ["sprite-class1.mp3", 407.09, 407.99], "শতক": ["sprite-class1.mp3", 408.24, 409.18], "শহর": ["sprite-class1.mp3", 409.43, 410.28], "শহর দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 410.53, 413.4], "শহিদ": ["sprite-class1.mp3", 413.65, 414.63], "শিক্ষক": ["sprite-class1.mp3", 414.88, 415.95], "শুক্রবার": ["sprite-class1.mp3", 416.2, 417.26], "সংখ্যা আর গণনা গণিতের মজার বিষয়।": ["sprite-class1.mp3", 417.51, 421.35], "সংখ্যা করতে আমার খুব মজা লাগে।": ["sprite-class1.mp3", 421.6, 424.35], "সংখ্যা দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 424.6, 427.09], "সকাল": ["sprite-class1.mp3", 427.34, 428.41], "সকাল দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 428.66, 431.19], "সময়": ["sprite-class1.mp3", 431.44, 432.38], "সহপাঠী": ["sprite-class1.mp3", 432.63, 433.69], "সহপাঠী আর বন্ধু আমাদের চেনা শব্দ।": ["sprite-class1.mp3", 433.94, 437.32], "সোমবার": ["sprite-class1.mp3", 437.57, 438.55], "সোমবার দিয়ে সুন্দর বাক্য হয়।": ["sprite-class1.mp3", 438.8, 441.34], "স্কুল": ["sprite-class1.mp3", 441.59, 442.36], "স্টেশন": ["sprite-class1.mp3", 442.61, 443.59], "স্থানীয় মান": ["sprite-class1.mp3", 443.84, 445.28], "হালকা": ["sprite-class1.mp3", 445.53, 446.3], "হাসি": ["sprite-class1.mp3", 446.55, 447.32], "Cat": ["sprite-class2.mp3", 0.0, 0.81], "Dog": ["sprite-class2.mp3", 1.06, 1.87], "Happy": ["sprite-class2.mp3", 2.12, 2.85], "I can say Close.": ["sprite-class2.mp3", 3.1, 5.26], "I can say Day.": ["sprite-class2.mp3", 5.51, 7.37], "I can say Hello.": ["sprite-class2.mp3", 7.62, 9.86], "I can say Look.": ["sprite-class2.mp3", 10.11, 12.31], "I can say Moon.": ["sprite-class2.mp3", 12.56, 14.76], "I can say Pen.": ["sprite-class2.mp3", 15.01, 16.75], "I like Dog and Flower.": ["sprite-class2.mp3", 17.0, 19.66], "I like Look and Clean.": ["sprite-class2.mp3", 19.91, 22.11], "I like Open and Day.": ["sprite-class2.mp3", 22.36, 24.9], "Let us learn Blue today.": ["sprite-class2.mp3", 25.15, 27.77], "Let us learn Dog today.": ["sprite-class2.mp3", 28.02, 30.73], "Let us learn Open today.": ["sprite-class2.mp3", 30.98, 33.68], "Mango": ["sprite-class2.mp3", 33.93, 34.83], "Please": ["sprite-class2.mp3", 35.08, 36.14], "Teacher": ["sprite-class2.mp3", 36.39, 37.2], "This is Blue.": ["sprite-class2.mp3", 37.45, 39.23], "This is Close.": ["sprite-class2.mp3", 39.48, 41.47], "This is Day.": ["sprite-class2.mp3", 41.72, 43.5], "This is Hello.": ["sprite-class2.mp3", 43.75, 45.53], "অর্থ": ["sprite-class2.mp3", 45.78, 46.63], "আজ আমরা উপাত্ত শিখবো।": ["sprite-class2.mp3", 46.88, 49.0], "আজ আমরা গুণ শিখবো।": ["sprite-class2.mp3", 49.25, 51.49], "আজ আমরা ত্রিভুজ শিখবো।": ["sprite-class2.mp3", 51.74, 54.07], "আজকের পাঠে আমরা আলো শিখবো।": ["sprite-class2.mp3", 54.32, 57.02], "আজকের পাঠে আমরা কবিতা শিখবো।": ["sprite-class2.mp3", 57.27, 59.81], "আজকের পাঠে আমরা গাছ শিখবো।": ["sprite-class2.mp3", 60.06, 63.1], "আজকের পাঠে আমরা নদী শিখবো।": ["sprite-class2.mp3", 63.35, 66.48], "আজকের পাঠে আমরা নববর্ষ শিখবো।": ["sprite-class2.mp3", 66.73, 69.9], "আজকের পাঠে আমরা নৌকা শিখবো।": ["sprite-class2.mp3", 70.15, 73.23], "আজকের পাঠে আমরা পাখি শিখবো।": ["sprite-class2.mp3", 73.48, 76.27], "আজকের পাঠে আমরা প্রজাপতি শিখবো।": ["sprite-class2.mp3", 76.52, 79.69], "আজকের পাঠে আমরা বন্ধু শিখবো।": ["sprite-class2.mp3", 79.94, 82.94], "আজকের পাঠে আমরা বাক্য শিখবো।": ["sprite-class2.mp3", 83.19, 86.27], "আজকের পাঠে আমরা সিংহ শিখবো।": ["sprite-class2.mp3", 86.52, 89.65], "আমি আলো ভালোবাসি।": ["sprite-class2.mp3", 89.9, 92.1], "আমি ঋতু ভালোবাসি।": ["sprite-class2.mp3", 92.35, 94.59], "আমি একুশে ফেব্রুয়ারি ভালোবাসি।": ["sprite-class2.mp3", 94.84, 97.67], "আমি গ্রাম ভালোবাসি।": ["sprite-class2.mp3", 97.92, 100.21], "আমি চাঁদ ভালোবাসি।": ["sprite-class2.mp3", 100.46, 102.53], "আমি নববর্ষ ভালোবাসি।": ["sprite-class2.mp3", 102.78, 105.57], "আমি ফলাচিহ্ন ভালোবাসি।": ["sprite-class2.mp3", 105.82, 108.49], "আমি বাক্য ভালোবাসি।": ["sprite-class2.mp3", 108.74, 111.44], "আমি বিড়াল ভালোবাসি।": ["sprite-class2.mp3", 111.69, 114.1], "আমি মাঠ ভালোবাসি।": ["sprite-class2.mp3", 114.35, 116.55], "আমি মুক্তিসেনা ভালোবাসি।": ["sprite-class2.mp3", 116.8, 119.55], "আলো দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 119.8, 122.08], "ইঁদুর": ["sprite-class2.mp3", 122.33, 123.06], "উপাত্ত করতে আমার খুব মজা লাগে।": ["sprite-class2.mp3", 123.31, 126.23], "ঋতু দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 126.48, 128.93], "একুশে ফেব্রুয়ারি": ["sprite-class2.mp3", 129.18, 130.62], "একুশে ফেব্রুয়ারি আর শহিদ মিনার আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 130.87, 135.56], "কবিতা দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 135.81, 138.34], "কলম আর গ্রাম আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 138.59, 141.68], "কলম দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 141.93, 144.42], "কিলোগ্রাম": ["sprite-class2.mp3", 144.67, 145.61], "গুণ": ["sprite-class2.mp3", 145.86, 146.75], "গুণ আর নামতা গণিতের মজার বিষয়।": ["sprite-class2.mp3", 147.0, 150.51], "গুণ করতে আমার খুব মজা লাগে।": ["sprite-class2.mp3", 150.76, 153.42], "গুনে গুনে গুণ বের করি।": ["sprite-class2.mp3", 153.67, 156.21], "গুনে গুনে টাকা বের করি।": ["sprite-class2.mp3", 156.46, 158.79], "গুনে গুনে মিটার বের করি।": ["sprite-class2.mp3", 159.04, 161.53], "গ্রাম দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 161.78, 164.36], "চাঁদ দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 164.61, 166.98], "ছানা": ["sprite-class2.mp3", 167.23, 168.12], "টাকা করতে আমার খুব মজা লাগে।": ["sprite-class2.mp3", 168.37, 171.16], "তালিকা": ["sprite-class2.mp3", 171.41, 172.31], "দশক": ["sprite-class2.mp3", 172.56, 173.71], "নদী আর নৌকা আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 173.96, 177.08], "নববর্ষ": ["sprite-class2.mp3", 177.33, 178.44], "নৌকা দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 178.69, 181.56], "পহেলা বৈশাখ": ["sprite-class2.mp3", 181.81, 183.25], "পাখি আর খেলা আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 183.5, 186.63], "পাখি দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 186.88, 189.29], "প্রজাপতি দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 189.54, 192.16], "ফলাচিহ্ন": ["sprite-class2.mp3", 192.41, 193.43], "ফলাচিহ্ন দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 193.68, 196.39], "বন্ধু দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 196.64, 199.3], "বর্ষা": ["sprite-class2.mp3", 199.55, 200.45], "বাক্য আর শব্দ আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 200.7, 203.78], "বাক্য দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 204.03, 206.78], "বিড়াল দিয়ে সুন্দর বাক্য হয়।": ["sprite-class2.mp3", 207.03, 209.69], "মাঠ আর কবিতা আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 209.94, 213.03], "মিটার": ["sprite-class2.mp3", 213.28, 214.26], "মিটার আর কিলোগ্রাম গণিতের মজার বিষয়।": ["sprite-class2.mp3", 214.51, 218.81], "মুক্তিসেনা": ["sprite-class2.mp3", 219.06, 220.25], "মুক্তিসেনা আর সাহস আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 220.5, 224.18], "শব্দ আর অর্থ আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 224.43, 227.51], "শহিদ মিনার": ["sprite-class2.mp3", 227.76, 228.99], "সপ্তাহ": ["sprite-class2.mp3", 229.24, 230.35], "সমান": ["sprite-class2.mp3", 230.6, 231.58], "সাহস": ["sprite-class2.mp3", 231.83, 232.97], "সিংহ আর ইঁদুর আমাদের চেনা শব্দ।": ["sprite-class2.mp3", 233.22, 236.35], "Apple": ["sprite-class3.mp3", 0.0, 0.73], "I can say Clean.": ["sprite-class3.mp3", 0.98, 2.88], "I can say Please.": ["sprite-class3.mp3", 3.13, 5.88], "I like Green and Look.": ["sprite-class3.mp3", 6.13, 8.71], "Let us learn Clean today.": ["sprite-class3.mp3", 8.96, 11.54], "Let us learn One today.": ["sprite-class3.mp3", 11.79, 14.49], "This is Open.": ["sprite-class3.mp3", 14.74, 16.69], "This is Please.": ["sprite-class3.mp3", 16.94, 19.01], "আকার": ["sprite-class3.mp3", 19.26, 20.03], "আখলাক": ["sprite-class3.mp3", 20.28, 21.35], "আখলাক মানুষকে ভালো করে।": ["sprite-class3.mp3", 21.6, 24.3], "আগুন": ["sprite-class3.mp3", 24.55, 25.36], "আগুন আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 25.61, 28.15], "আজ আমরা আখলাক সম্পর্কে শিখবো।": ["sprite-class3.mp3", 28.4, 31.65], "আজ আমরা ইতিহাস সম্পর্কে জানবো।": ["sprite-class3.mp3", 31.9, 34.61], "আজ আমরা ঈমান সম্পর্কে শিখবো।": ["sprite-class3.mp3", 34.86, 37.4], "আজ আমরা উদ্ভিদ সম্পর্কে জানবো।": ["sprite-class3.mp3", 37.65, 40.27], "আজ আমরা উপাসনা সম্পর্কে শিখবো।": ["sprite-class3.mp3", 40.52, 43.26], "আজ আমরা উৎসব সম্পর্কে শিখবো।": ["sprite-class3.mp3", 43.51, 46.43], "আজ আমরা কারচিহ্ন সম্পর্কে জানবো।": ["sprite-class3.mp3", 46.68, 49.6], "আজ আমরা কৃষক সম্পর্কে জানবো।": ["sprite-class3.mp3", 49.85, 52.47], "আজ আমরা খাদ্য সম্পর্কে জানবো।": ["sprite-class3.mp3", 52.72, 55.21], "আজ আমরা গুণ সম্পর্কে জানবো।": ["sprite-class3.mp3", 55.46, 58.08], "আজ আমরা পদার্থ সম্পর্কে জানবো।": ["sprite-class3.mp3", 58.33, 61.25], "আজ আমরা পরিবেশ সম্পর্কে জানবো।": ["sprite-class3.mp3", 61.5, 64.25], "আজ আমরা পরিবেশ সম্পর্কে শিখবো।": ["sprite-class3.mp3", 64.5, 67.2], "আজ আমরা পানি সম্পর্কে জানবো।": ["sprite-class3.mp3", 67.45, 70.03], "আজ আমরা প্রযুক্তি সম্পর্কে জানবো।": ["sprite-class3.mp3", 70.28, 72.9], "আজ আমরা প্রাণী সম্পর্কে জানবো।": ["sprite-class3.mp3", 73.15, 75.82], "আজ আমরা বল সম্পর্কে জানবো।": ["sprite-class3.mp3", 76.07, 78.9], "আজ আমরা ভাগ শিখবো।": ["sprite-class3.mp3", 79.15, 81.31], "আজ আমরা ভাষা সম্পর্কে জানবো।": ["sprite-class3.mp3", 81.56, 84.26], "আজ আমরা মা সম্পর্কে জানবো।": ["sprite-class3.mp3", 84.51, 87.01], "আজ আমরা যোগ সম্পর্কে জানবো।": ["sprite-class3.mp3", 87.26, 90.17], "আজ আমরা সূর্য সম্পর্কে জানবো।": ["sprite-class3.mp3", 90.42, 93.04], "আজকের পাঠে আমরা ঘাসফড়িং শিখবো।": ["sprite-class3.mp3", 93.29, 96.5], "আজকের পাঠে আমরা তালগাছ শিখবো।": ["sprite-class3.mp3", 96.75, 99.8], "আজকের পাঠে আমরা মা শিখবো।": ["sprite-class3.mp3", 100.05, 102.88], "আজকের পাঠে আমরা যোগ শিখবো।": ["sprite-class3.mp3", 103.13, 106.09], "আজকের পাঠে আমরা রবীন্দ্রনাথ ঠাকুর শিখবো।": ["sprite-class3.mp3", 106.34, 110.6], "আজকের পাঠে আমরা রাষ্ট্রভাষা শিখবো।": ["sprite-class3.mp3", 110.85, 114.02], "আজকের পাঠে আমরা রেলগাড়ি শিখবো।": ["sprite-class3.mp3", 114.27, 117.35], "আজকের পাঠে আমরা স্কুল শিখবো।": ["sprite-class3.mp3", 117.6, 120.6], "আদর্শ": ["sprite-class3.mp3", 120.85, 121.79], "আমরা সবাই ঈমান মেনে চলবো।": ["sprite-class3.mp3", 122.04, 124.96], "আমরা সবাই উৎসব মেনে চলবো।": ["sprite-class3.mp3", 125.21, 127.7], "আমরা সবাই গুণ মেনে চলবো।": ["sprite-class3.mp3", 127.95, 130.83], "আমরা সবাই নবি-রাসুল মেনে চলবো।": ["sprite-class3.mp3", 131.08, 133.91], "আমরা সবাই বন্ধু মেনে চলবো।": ["sprite-class3.mp3", 134.16, 136.95], "আমরা সবাই সালাত মেনে চলবো।": ["sprite-class3.mp3", 137.2, 140.03], "আমি আমার আগুন ভালোবাসি।": ["sprite-class3.mp3", 140.28, 142.94], "আমি আমার ইতিহাস ভালোবাসি।": ["sprite-class3.mp3", 143.19, 146.19], "আমি আমার টাকা ভালোবাসি।": ["sprite-class3.mp3", 146.44, 149.11], "আমি আমার বন্যা ভালোবাসি।": ["sprite-class3.mp3", 149.36, 151.93], "আমি আমার মহাদেশ ভালোবাসি।": ["sprite-class3.mp3", 152.18, 155.02], "আমি গল্প ভালোবাসি।": ["sprite-class3.mp3", 155.27, 157.8], "আমি বন্ধু ভালোবাসি।": ["sprite-class3.mp3", 158.05, 160.09], "আমি বাবা ভালোবাসি।": ["sprite-class3.mp3", 160.34, 162.45], "আমি ময়লা ভালোবাসি।": ["sprite-class3.mp3", 162.7, 164.94], "আমি মসলিন ভালোবাসি।": ["sprite-class3.mp3", 165.19, 167.6], "আমি মুক্তিযুদ্ধ ভালোবাসি।": ["sprite-class3.mp3", 167.85, 170.35], "আমি রবীন্দ্রনাথ ঠাকুর ভালোবাসি।": ["sprite-class3.mp3", 170.6, 173.6], "আমি রাষ্ট্রভাষা ভালোবাসি।": ["sprite-class3.mp3", 173.85, 176.6], "আমি রেলগাড়ি ভালোবাসি।": ["sprite-class3.mp3", 176.85, 179.38], "আমি শিক্ষক ভালোবাসি।": ["sprite-class3.mp3", 179.63, 181.88], "ইতিহাস": ["sprite-class3.mp3", 182.13, 183.19], "ঈমান": ["sprite-class3.mp3", 183.44, 184.33], "উদ্ভিদ": ["sprite-class3.mp3", 184.58, 185.52], "উদ্ভিদ আর পাতা প্রকৃতির অংশ।": ["sprite-class3.mp3", 185.77, 188.77], "উপাত্ত আর তালিকা গণিতের মজার বিষয়।": ["sprite-class3.mp3", 189.02, 192.78], "উপাসনা": ["sprite-class3.mp3", 193.03, 194.14], "উপাসনা মানুষকে ভালো করে।": ["sprite-class3.mp3", 194.39, 197.01], "উৎসব": ["sprite-class3.mp3", 197.26, 199.92], "উৎসব আর মেলা আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 200.17, 203.34], "উৎসব দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 203.59, 206.04], "ওযু": ["sprite-class3.mp3", 206.29, 207.02], "কঠিন": ["sprite-class3.mp3", 207.27, 207.99], "কম্পিউটার": ["sprite-class3.mp3", 208.24, 209.14], "কাণ্ড": ["sprite-class3.mp3", 209.39, 210.2], "কারচিহ্ন আমাদের সবার জন্য গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 210.45, 214.08], "কুরআন মজিদ": ["sprite-class3.mp3", 214.33, 215.77], "কুরআন মজিদ আমাদের জীবনে খুব গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 216.02, 219.74], "কুরআন মজিদ মানুষকে ভালো করে।": ["sprite-class3.mp3", 219.99, 223.29], "কৃষক": ["sprite-class3.mp3", 223.54, 224.39], "কৃষক আমাদের সবার জন্য গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 224.64, 227.89], "ক্ষমা": ["sprite-class3.mp3", 228.14, 228.87], "খাদ্য": ["sprite-class3.mp3", 229.12, 229.84], "খাদ্য আর ভাত প্রকৃতির অংশ।": ["sprite-class3.mp3", 230.09, 233.09], "খেলনা": ["sprite-class3.mp3", 233.34, 234.15], "গল্প আর চরিত্র আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 234.4, 237.87], "গল্প দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 238.12, 240.66], "গুণ আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 240.91, 243.78], "গুণ মানুষকে ভালো করে।": ["sprite-class3.mp3", 244.03, 246.69], "গুনে গুনে ভগ্নাংশ বের করি।": ["sprite-class3.mp3", 246.94, 249.56], "ঘাসফড়িং": ["sprite-class3.mp3", 249.81, 250.92], "ঘাসফড়িং আর পিঁপড়া আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 251.17, 254.84], "চাকা": ["sprite-class3.mp3", 255.09, 255.82], "চুম্বক": ["sprite-class3.mp3", 256.07, 257.01], "জেলে": ["sprite-class3.mp3", 257.26, 258.11], "জেলে আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 258.36, 260.94], "জেলে আমাদের সবার জন্য গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 261.19, 264.15], "টাকা আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 264.4, 266.85], "ডাক্তার": ["sprite-class3.mp3", 267.1, 268.16], "তরল": ["sprite-class3.mp3", 268.41, 269.1], "তাঁতি": ["sprite-class3.mp3", 269.35, 270.07], "তাওহিদ": ["sprite-class3.mp3", 270.32, 271.26], "তাপ": ["sprite-class3.mp3", 271.51, 272.15], "তালগাছ": ["sprite-class3.mp3", 272.4, 273.42], "তালগাছ আর তাল আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 273.67, 277.14], "তিলাওয়াত": ["sprite-class3.mp3", 277.39, 278.45], "দয়া": ["sprite-class3.mp3", 278.7, 279.6], "দায়িত্ব": ["sprite-class3.mp3", 279.85, 280.78], "দেশপ্রেম": ["sprite-class3.mp3", 281.03, 282.14], "ধর্মগ্রন্থ": ["sprite-class3.mp3", 282.39, 283.75], "নদী আর পতাকা আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 284.0, 287.38], "নদী দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 287.63, 290.21], "নবি-রাসুল": ["sprite-class3.mp3", 290.46, 292.07], "নবি-রাসুল আমাদের জীবনে খুব গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 292.32, 295.86], "নিয়ম": ["sprite-class3.mp3", 296.11, 297.01], "পথ": ["sprite-class3.mp3", 297.26, 297.94], "পদার্থ": ["sprite-class3.mp3", 298.19, 299.13], "পদার্থ আমাদের চারপাশে আছে।": ["sprite-class3.mp3", 299.38, 302.17], "পরিচ্ছন্নতা": ["sprite-class3.mp3", 302.42, 303.61], "পরিবেশ": ["sprite-class3.mp3", 303.86, 304.88], "পরিবেশ আমাদের সবার জন্য গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 305.13, 308.47], "পরিবেশ মানুষকে ভালো করে।": ["sprite-class3.mp3", 308.72, 311.13], "পরিষ্কার": ["sprite-class3.mp3", 311.38, 312.4], "পরোপকার": ["sprite-class3.mp3", 312.65, 313.75], "পাতা": ["sprite-class3.mp3", 314.0, 314.77], "পানি": ["sprite-class3.mp3", 315.02, 315.62], "পানি আমাদের জীবনে খুব দরকারি।": ["sprite-class3.mp3", 315.87, 318.92], "পুকুর": ["sprite-class3.mp3", 319.17, 319.93], "পূজা": ["sprite-class3.mp3", 320.18, 320.95], "প্রকৃতি": ["sprite-class3.mp3", 321.2, 322.06], "প্রযুক্তি": ["sprite-class3.mp3", 322.31, 323.16], "প্রযুক্তি আমাদের জীবনে খুব দরকারি।": ["sprite-class3.mp3", 323.41, 326.49], "প্রাণী": ["sprite-class3.mp3", 326.74, 327.47], "প্রাণী আমাদের জীবনে খুব দরকারি।": ["sprite-class3.mp3", 327.72, 330.47], "ফলাচিহ্ন আর শব্দ আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 330.72, 334.05], "ফসল": ["sprite-class3.mp3", 334.3, 335.12], "বন্ধু আমাদের জীবনে খুব গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 335.37, 338.41], "বন্যা": ["sprite-class3.mp3", 338.66, 339.68], "বন্যা আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 339.93, 342.59], "বল আর ধাক্কা প্রকৃতির অংশ।": ["sprite-class3.mp3", 342.84, 345.97], "বাংলা": ["sprite-class3.mp3", 346.22, 347.16], "বাবা আর পাখি আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 347.41, 350.7], "বিদ্যুৎ": ["sprite-class3.mp3", 350.95, 351.93], "ব্যাঙ": ["sprite-class3.mp3", 352.18, 353.16], "ব্যাঙ আর পুকুর আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 353.41, 356.62], "ব্যাঙ দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 356.87, 359.74], "ভগ্নাংশ আর অর্ধেক গণিতের মজার বিষয়।": ["sprite-class3.mp3", 359.99, 364.13], "ভাগ": ["sprite-class3.mp3", 364.38, 365.28], "ভাগ করতে আমার খুব মজা লাগে।": ["sprite-class3.mp3", 365.53, 368.23], "ভাগফল": ["sprite-class3.mp3", 368.48, 369.59], "ভাত": ["sprite-class3.mp3", 369.84, 370.73], "ভাষা আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 370.98, 373.81], "ভূমিকম্প": ["sprite-class3.mp3", 374.06, 375.25], "ময়লা": ["sprite-class3.mp3", 375.5, 376.73], "ময়লা দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 376.98, 379.9], "মসলিন": ["sprite-class3.mp3", 380.15, 381.26], "মসলিন আর তাঁতি আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 381.51, 384.84], "মহাদেশ": ["sprite-class3.mp3", 385.09, 386.24], "মহাদেশ আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 386.49, 389.36], "মহাসাগর": ["sprite-class3.mp3", 389.61, 390.8], "মা আমাদের সবার জন্য গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 391.05, 394.01], "মা আর বাবা আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 394.26, 397.47], "মাছ": ["sprite-class3.mp3", 397.72, 398.58], "মাটি": ["sprite-class3.mp3", 398.83, 399.68], "মাটি আমাদের জীবনে খুব দরকারি।": ["sprite-class3.mp3", 399.93, 402.76], "মাটি আর ফসল প্রকৃতির অংশ।": ["sprite-class3.mp3", 403.01, 406.47], "মানচিত্র": ["sprite-class3.mp3", 406.72, 407.87], "মেলা": ["sprite-class3.mp3", 408.12, 409.18], "মোবাইল": ["sprite-class3.mp3", 409.43, 411.21], "যোগ আর যোগফল প্রকৃতির অংশ।": ["sprite-class3.mp3", 411.46, 415.01], "যোগ দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 415.26, 417.76], "যোগাযোগ": ["sprite-class3.mp3", 418.01, 419.03], "রবীন্দ্রনাথ ঠাকুর": ["sprite-class3.mp3", 419.28, 420.89], "রাষ্ট্রভাষা": ["sprite-class3.mp3", 421.14, 422.58], "রেলগাড়ি আর ছড়া আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 422.83, 426.25], "লম্বা": ["sprite-class3.mp3", 426.5, 427.57], "শক্তি": ["sprite-class3.mp3", 427.82, 428.75], "শক্তি আমাদের চারপাশে আছে।": ["sprite-class3.mp3", 429.0, 431.62], "শক্তি আর বিদ্যুৎ প্রকৃতির অংশ।": ["sprite-class3.mp3", 431.87, 435.08], "শব্দ দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 435.33, 437.87], "শান্তি": ["sprite-class3.mp3", 438.12, 439.02], "শিক্ষক আর নদী আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 439.27, 442.65], "সংস্কৃতি": ["sprite-class3.mp3", 442.9, 444.04], "সংস্কৃতি আমাদের দেশের সম্পদ।": ["sprite-class3.mp3", 444.29, 447.29], "সংস্কৃতি আমাদের সবার জন্য গুরুত্বপূর্ণ।": ["sprite-class3.mp3", 447.54, 450.96], "সঞ্চয়": ["sprite-class3.mp3", 451.21, 452.19], "সততা": ["sprite-class3.mp3", 452.44, 453.34], "সত্য": ["sprite-class3.mp3", 453.59, 454.48], "সবজি": ["sprite-class3.mp3", 454.73, 455.63], "সম্মান": ["sprite-class3.mp3", 455.88, 456.9], "সালাত": ["sprite-class3.mp3", 457.15, 458.17], "সালাত মানুষকে ভালো করে।": ["sprite-class3.mp3", 458.42, 461.34], "সুখ": ["sprite-class3.mp3", 461.59, 462.4], "সূর্য আমাদের চারপাশে আছে।": ["sprite-class3.mp3", 462.65, 465.31], "সেবা": ["sprite-class3.mp3", 465.56, 466.41], "স্কুল দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 466.66, 469.29], "স্বাধীনতা": ["sprite-class3.mp3", 469.54, 470.73], "স্বাস্থ্য": ["sprite-class3.mp3", 470.98, 472.0], "স্রষ্টা": ["sprite-class3.mp3", 472.25, 473.18], "হজরত আবু বকর (রা)": ["sprite-class3.mp3", 473.43, 476.52], "হজরত আবু বকর (রা) আর সততা আমাদের চেনা শব্দ।": ["sprite-class3.mp3", 476.77, 481.62], "হজরত আবু বকর (রা) দিয়ে সুন্দর বাক্য হয়।": ["sprite-class3.mp3", 481.87, 486.09]}; /* text -> [spriteFile,start,end] */
+const $=id=>document.getElementById(id);
+const BN_DIGITS="০১২৩৪৫৬৭৮৯";
+const bn=n=>String(n).replace(/\d/g,d=>BN_DIGITS[d]);
+const COLORS=["#ff5d8f","#ff9f2e","#2ec27e","#3d9bff","#8b5cf6","#14b8c4","#ec4899","#f97316"];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffled=a=>a.slice().sort(()=>Math.random()-.5);
+
+/* ---------- stars / progress ---------- */
+let stars=+(localStorage.getItem("rp_stars")||0);
+let doneSet=new Set(JSON.parse(localStorage.getItem("rp_done")||"[]"));
+function saveStars(){$("starCount").textContent=bn(stars);localStorage.setItem("rp_stars",stars)}
+function addStars(n,msg){stars+=n;saveStars();if(msg)toast(msg)}
+saveStars();
+let toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200)}
+function confetti(n){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ for(let i=0;i<(n||60);i++){const c=document.createElement("div");c.className="confetti";
+  c.style.left=Math.random()*100+"vw";c.style.background=COLORS[i%COLORS.length];
+  c.style.width=rnd(7,13)+"px";c.style.height=rnd(10,18)+"px";
+  c.style.animationDuration=(rnd(16,30)/10)+"s";c.style.animationDelay=(Math.random()*.5)+"s";
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
+}
+
+/* ---------- audio: pre-generated kid voice + fallback ---------- */
+let curAudio=null,segTimer=null;
+function stopAudio(){
+ if(curAudio){curAudio.pause();curAudio=null}
+ if(segTimer){clearInterval(segTimer);segTimer=null}
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));
+}
+function playFile(path,fallbackText,lang,el){
+ stopAudio();
+ const a=new Audio(path);curAudio=a;
+ if(el)el.classList.add("speaking");
+ a.onended=()=>{if(el)el.classList.remove("speaking")};
+ a.play().catch(()=>{if(el)el.classList.remove("speaking");if(fallbackText)speakBest(fallbackText,lang||"bn-BD")});
+}
+function speakItem(text,lang,el){
+ const seg=AUDIO_MAP[text];
+ if(!seg){speakBest(text,lang||"bn-BD",el);return}
+ stopAudio();
+ const a=new Audio("audio/"+seg[0]);curAudio=a;
+ if(el)el.classList.add("speaking");
+ const start=seg[1],end=seg[2];
+ a.addEventListener("loadedmetadata",()=>{try{a.currentTime=start}catch(e){} a.play().catch(()=>speakBest(text,lang||"bn-BD",el))});
+ segTimer=setInterval(()=>{
+   if(!curAudio||curAudio!==a){clearInterval(segTimer);return}
+   if(a.currentTime>=end-0.03){a.pause();clearInterval(segTimer);if(el)el.classList.remove("speaking")}
+ },40);
+ a.onerror=()=>{if(el)el.classList.remove("speaking");speakBest(text,lang||"bn-BD",el)};
+}
+function bestVoice(lang){
+ if(!("speechSynthesis" in window))return null;
+ const vs=speechSynthesis.getVoices();
+ const pre=lang.slice(0,2);
+ const cands=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(pre));
+ if(!cands.length)return null;
+ const score=v=>{let s=0;const n=v.name.toLowerCase();
+   if(n.includes("google"))s+=5;if(n.includes("microsoft"))s+=4;
+   if(n.includes("natural")||n.includes("neural"))s+=5;
+   if(v.lang.toLowerCase()===lang.toLowerCase())s+=3;return s};
+ return cands.sort((a,b)=>score(b)-score(a))[0];
+}
+function speakBest(text,lang,el){
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const parts=String(text).split(/(?<=[।.!?])\s+/).filter(Boolean);
+ if(el)el.classList.add("speaking");
+ parts.forEach((p,i)=>{
+   const u=new SpeechSynthesisUtterance(p);
+   u.lang=lang;u.rate=0.9;u.pitch=1.05;
+   const v=bestVoice(lang);if(v)u.voice=v;
+   if(i===parts.length-1)u.onend=()=>{if(el)el.classList.remove("speaking")};
+   speechSynthesis.speak(u);
+ });
+}
+let lastPraise=0;
+function praise(right){
+ const now=Date.now();if(now-lastPraise<2500)return;lastPraise=now;
+ playFile(right?"audio/praise-right.mp3":"audio/praise-try.mp3",
+   right?"বাহ! ঠিক হয়েছে!":"আরেকবার চেষ্টা করো, তুমি পারবে!","bn-BD");
+}
+
+/* ---------- lesson helpers ---------- */
+const EMOJI_KEYS=[["বাঘ","🐯"],["ট্রেন","🚂"],["প্রজাপতি","🦋"],["বিড়াল","🐱"],["সিংহ","🦁"],["ঘাসফড়িং","🦗"],["পিপড়া","🐜"],["পিঁপড়া","🐜"],["ব্যাঙ","🐸"],["তালগাছ","🌴"],["নদী","🏞️"],["গ্রাম","🏡"],["শহর","🏙️"],["ঋতু","🍂"],["নববর্ষ","🎊"],["উৎসব","🎉"],["ছুটি","🎈"],["মসলিন","🧵"],["যোগ","➕"],["বিয়োগ","➖"],["গুণ","✖️"],["ভাগ","➗"],["ভগ্নাংশ","🍰"],["মুদ্রা","💵"],["জ্যামিতি","🔺"],["আকৃতি","🔺"],["পরিমাপ","📏"],["উপাত্ত","📊"],["উদ্ভিদ","🌱"],["প্রাণী","🦁"],["খাদ্য","🍚"],["পানি","💧"],["মাটি","🪨"],["সূর্য","☀️"],["শক্তি","⚡"],["পদার্থ","🧊"],["প্রযুক্তি","💻"],["তথ্য","ℹ️"],["পরিবেশ","🌍"],["ইতিহাস","📜"],["সংস্কৃতি","🎭"],["মহাদেশ","🌏"],["পেশা","🧑‍🌾"],["কুরআন","📖"],["নবি","🌙"],["পূজা","🪔"],["বর্ণ","🔡"],["কার","✍️"],["ছড়া","🎵"],["গল্প","📖"],["সংখ্যা","🔢"],["রং","🎨"],["আকার","🔺"],["যানবাহন","🚌"],["পরিবার","👨‍👩‍👧"],["বিদ্যালয়","🏫"],["সহপাঠী","🧑‍🤝‍🧑"],["ভোর","🌅"],["মামার","🏠"],["দেশ","🇧🇩"],["মুক্তিযুদ্ধ","🇧🇩"],["ভাষা","🗣️"],["বাক্য","📝"],["শব্দ","💬"],["পাখি","🐦"],["ফুল","🌸"],["মাছ","🐠"],["সূর্য","☀️"],["আঁক","🎨"],["লিখি","✏️"],["পড়ি","📖"],["খেলা","⚽"],["হাসি","😄"],["পণ","✋"],["আদর্শ","⭐"],["নেতা","🌹"],["অধিকার","⚖️"],["টাকার","💵"],["জরুরি","🚨"],["আকাইদ","🌟"],["ইবাদত","🕌"],["আখলাক","🌸"],["উপাসনা","🙏"],["স্রষ্টা","🌟"],["প্রকৃতি","🌳"],["নৈতিক","🌸"],["জীবনচরিত","⭐"],["ধর্মগ্রন্থ","📖"],["প্যাটার্ন","🧩"],["স্থানীয় মান","🏠"],["তুলনা","⚖️"],["গণনা","🧮"],["বল","💪"],["মানুষ","🧑‍🤝‍🧑"],["ভূমিকা","🏫"],["গুণ","🌸"],["Cleanliness","🧼"],["Water","💧"],["Story","📖"],["Animals","🦁"],["Family","👨‍👩‍👧"],["Colours","🎨"],["Days","📅"],["Sounds","🔊"],["Alphabet","🔤"],["Numbers","🔢"],["Greetings","👋"],["Rhymes","🎵"],["Questions","❓"],["Commands","🗣️"],["Friends","🧑‍🤝‍🧑"],["Fables","🦊"],["Farewells","👋"]];
+const KIND_EMOJI={story:"📖",draw:"🎨",general:"🌈",bangla:"📚",english:"🔤",math:"🔢",science:"🔬",bgs:"🌍",religion:"🕊️"};
+const KIND_SCENE={story:["🌳","🐰","🦋","☀️"],draw:["🎨","🌈","✏️","⭐"],general:["🎈","🌸","🧸","⭐"],bangla:["📚","✏️","🌸","⭐"],english:["🔤","🎈","⭐","🌈"],math:["🍎","🔢","⭐","🎈"],science:["🌱","🦋","💧","☀️"],bgs:["🇧🇩","🌳","🏫","☀️"],religion:["🕊️","🌸","⭐","🌙"]};
+function emojiFor(kind,title){
+ for(const [k,e] of EMOJI_KEYS)if(title.includes(k))return e;
+ return KIND_EMOJI[kind]||"📖";
+}
+function stepsFor(book,lesson){
+ const t=lesson.t,w=lesson.w.map(x=>x[0]);
+ if(book.kind==="english")return [
+   `আজকের পাঠ: ${t}। প্রথমে শব্দগুলো শোনো — ${w[0]}, ${w[1]}।`,
+   `এবার বাক্য দুটো শুনে শুনে বলো।`,
+   `বন্ধুর সাথে জোড়ায় জোড়ায় অনুশীলন করো।`];
+ if(book.kind==="math")return [
+   `আজ আমরা শিখবো: ${t}।`,
+   `ছবি গুনে গুনে ${w[0]} আর ${w[1]} বুঝে নাও।`,
+   `নিজে নিজে দুটো অঙ্ক করে দেখাও।`];
+ if(book.kind==="draw")return [
+   `আজকের কাজ: ${t}। রং আর পেনসিল নাও।`,
+   `ধীরে ধীরে দাগ টানো, ${w[0]} আর ${w[1]} আঁকো।`,
+   `ছবিটা রঙিন করে সবাইকে দেখাও।`];
+ if(book.kind==="story")return [
+   `আজকের গল্প: ${t}। মন দিয়ে শোনো।`,
+   `গল্পে ${w[0]} আর ${w[1]} আছে — ছবিতে খুঁজে দেখো।`,
+   `গল্পটা নিজের ভাষায় বন্ধুকে বলো।`];
+ return [
+   `আজকের পাঠ: ${t}।`,
+   `নতুন শব্দ শিখি — ${w[0]}, ${w[1]}, ${w[2]}। শব্দে ছুঁলেই শোনা যাবে!`,
+   `বাক্য দুটো শুনে শুনে জোরে জোরে পড়ো।`];
+}
+function practiceFor(book,lesson){
+ const w=lesson.w.map(x=>x[0]);
+ if(book.kind==="english")return `🎯 অনুশীলনী: ${w[0]} আর ${w[1]} দিয়ে নিজে একটা বাক্য বলো।`;
+ if(book.kind==="math")return `🎯 অনুশীলনী: খাতায় ${lesson.t} এর দুটো অঙ্ক নিজে করো।`;
+ if(book.kind==="draw")return `🎯 অনুশীলনী: খাতায় নিজের মতো করে ${lesson.t} আঁকো।`;
+ return `🎯 অনুশীলনী: ${w[0]} শব্দটা দিয়ে মুখে একটা বাক্য বলো।`;
+}
+
+/* ---------- class / book / lesson rendering ---------- */
+let curClass=localStorage.getItem("rp_class")||"class1";
+if(!CLASSES.find(c=>c.id===curClass))curClass="class1";
+let curBook=0,curLesson=null;
+const classOf=()=>CLASSES.find(c=>c.id===curClass);
+
+function renderClasses(){
+ const g=$("classGrid");g.innerHTML="";
+ CLASSES.forEach(c=>{
+  const lessons=c.books.reduce((a,b)=>a+b.lessons.length,0);
+  const d=document.createElement("button");
+  d.type="button";d.className="class-card ready"+(c.id===curClass?" active":"");
+  d.innerHTML=`<div class="num" style="color:${c.color}">${c.emoji}</div>
+   <div class="name">${c.label}</div>
+   <span class="state on">${c.age}</span>
+   <div class="books-n">${bn(c.books.length)}টি বই · ${bn(lessons)}টি পাঠ</div>`;
+  d.onclick=()=>{curClass=c.id;curBook=0;localStorage.setItem("rp_class",curClass);
+    renderClasses();renderBooks();renderLessons();startQuiz();newCount();newAdd();newSub();
+    playFile("audio/intro-"+c.id+".mp3",c.label+" ক্লাসে স্বাগতম!","bn-BD");
+    document.getElementById("books").scrollIntoView({behavior:"smooth"})};
+  g.appendChild(d);
+ });
+}
+function renderBooks(){
+ const c=classOf();
+ $("booksTag").textContent="📖 "+c.label+" ("+c.en+") এর বই";
+ $("booksTitle").textContent=c.label+" — সব বই, সব পাঠ";
+ $("faithNote").style.display=(c.id==="class3")?"block":"none";
+ const g=$("bookGrid");g.innerHTML="";
+ c.books.forEach((b,i)=>{
+  const d=document.createElement("button");
+  d.type="button";d.className="subject";
+  d.style.background=`linear-gradient(140deg,${b.color},${b.color}cc)`;
+  d.innerHTML=`<span class="icon">${b.icon}</span><h3>${b.name}</h3><p>${b.desc}</p>
+   <div class="meta"><span class="chip">${bn(b.lessons.length)}টি পাঠ</span><span class="chip">প্রথম থেকে শেষ পর্যন্ত</span></div>
+   <span class="go">পাঠগুলো দেখো ▶</span>`;
+  d.onclick=()=>{curBook=i;renderLessons();
+    document.getElementById("lessons").scrollIntoView({behavior:"smooth"})};
+  g.appendChild(d);
+ });
+}
+function renderLessons(){
+ const c=classOf(),b=c.books[curBook];
+ $("lessonsTitle").textContent=b.icon+" "+b.name+" — "+bn(b.lessons.length)+"টি পাঠ";
+ const tabs=$("bookTabs");tabs.innerHTML="";
+ c.books.forEach((bk,i)=>{
+  const t=document.createElement("button");
+  t.type="button";t.className="tab"+(i===curBook?" sel":"");
+  if(i===curBook){t.style.background=bk.color;t.style.borderColor=bk.color}
+  t.textContent=bk.icon+" "+bk.name+" ("+bn(bk.lessons.length)+")";
+  t.onclick=()=>{curBook=i;renderLessons()};
+  tabs.appendChild(t);
+ });
+ const g=$("lessonGrid");g.innerHTML="";
+ b.lessons.forEach((l,i)=>{
+  const key=curClass+"|"+curBook+"|"+i;
+  const d=document.createElement("button");
+  d.type="button";d.className="lesson"+(doneSet.has(key)?" done":"");
+  d.style.borderBottomColor=doneSet.has(key)?"#2ec27e":b.color;
+  d.innerHTML=`${doneSet.has(key)?'<span class="done-mark">✓ শেষ</span>':""}
+   <span class="emo">${emojiFor(b.kind,l.t)}</span>
+   <h3>${bn(i+1)}. ${l.t}</h3>
+   <p>${l.w.map(x=>x[1]+" "+x[0]).join(" · ")}</p>
+   <div class="tags"><span class="tag">🎬 অ্যানিমেশন</span><span class="tag">🔊 শব্দ-বাক্য শোনো</span><span class="tag">⭐ তারা</span></div>`;
+  d.onclick=()=>openLesson(i);
+  g.appendChild(d);
+ });
+}
+/* ---------- lesson modal ---------- */
+function openLesson(i){
+ const c=classOf(),b=c.books[curBook],l=b.lessons[i];
+ curLesson={i:i};
+ const lang=b.kind==="english"?"en-US":"bn-BD";
+ $("mSub").textContent=c.label+" · "+b.name+" · পাঠ "+bn(i+1)+" / "+bn(b.lessons.length);
+ $("mTitle").textContent=l.t;
+ const sc=KIND_SCENE[b.kind]||KIND_SCENE.general;
+ $("mScene").innerHTML=`<div class="scene-sun"></div>
+   <span class="side s1">${sc[0]}</span><span class="side s2">${sc[1]}</span>
+   <span class="side s3">${sc[2]}</span><span class="side s4">${sc[3]}</span>
+   <div class="hero-emo">${emojiFor(b.kind,l.t)}</div><div class="ground"></div>`;
+ const steps=stepsFor(b,l);
+ const box=$("mSteps");box.innerHTML="";
+ steps.forEach((s,si)=>{
+  const d=document.createElement("div");d.className="step";
+  d.innerHTML=`<b class="n">${bn(si+1)}</b><span>${s}</span>`;
+  box.appendChild(d);
+ });
+ /* words + sentences: tap to hear kid voice */
+ const ws=document.createElement("div");ws.className="word-zone";
+ ws.innerHTML=`<div class="wz-title">👆 শব্দে বা বাক্যে ছুঁলেই শুনতে পাবে! 🔊</div>`;
+ const chips=document.createElement("div");chips.className="word-chips";
+ l.w.forEach(([word,emo,mean])=>{
+  const ch=document.createElement("button");ch.type="button";ch.className="word-chip";
+  ch.innerHTML=`<span class="wc-emo">${emo}</span><span class="wc-word">${word}</span><span class="wc-mean">${mean}</span><span class="wc-spk">🔊</span>`;
+  ch.onclick=()=>speakItem(word,lang,ch);
+  chips.appendChild(ch);
+ });
+ ws.appendChild(chips);
+ l.s.forEach(s=>{
+  const sb=document.createElement("button");sb.type="button";sb.className="sentence-line";
+  sb.innerHTML=`<span>💬 ${s}</span><span class="wc-spk">🔊</span>`;
+  sb.onclick=()=>speakItem(s,lang,sb);
+  ws.appendChild(sb);
+ });
+ box.appendChild(ws);
+ $("mPractice").textContent=practiceFor(b,l);
+ const key=curClass+"|"+curBook+"|"+i;
+ $("mDone").textContent=doneSet.has(key)?"✓ এই পাঠ শেষ হয়েছে":"⭐ পাঠ শেষ, তারা নাও";
+ $("modalBg").classList.add("open");
+}
+function closeModal(){$("modalBg").classList.remove("open");stopAudio()}
+$("modalClose").onclick=closeModal;
+$("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("mListen").onclick=()=>{
+ if(!curLesson)return;
+ const b=classOf().books[curBook],l=b.lessons[curLesson.i];
+ const lang=b.kind==="english"?"en-US":"bn-BD";
+ const stepEls=[...document.querySelectorAll("#mSteps .step")];
+ const steps=stepsFor(b,l);
+ stopAudio();
+ /* sentence-by-sentence with step highlight (browser voice for long text) */
+ let idx=0;
+ const speakNext=()=>{
+  if(idx>=steps.length){stepEls.forEach(e=>e.classList.remove("reading"));return}
+  stepEls.forEach((e,j)=>e.classList.toggle("reading",j===idx));
+  if(!("speechSynthesis" in window)){idx++;speakNext();return}
+  const u=new SpeechSynthesisUtterance(steps[idx]);
+  u.lang=lang;u.rate=0.9;u.pitch=1.05;
+  const v=bestVoice(lang);if(v)u.voice=v;
+  u.onend=()=>{idx++;speakNext()};
+  u.onerror=()=>{idx++;speakNext()};
+  speechSynthesis.speak(u);
+ };
+ speakNext();
+};
+$("mDone").onclick=()=>{
+ if(!curLesson)return;
+ const key=curClass+"|"+curBook+"|"+curLesson.i;
+ if(!doneSet.has(key)){
+  doneSet.add(key);localStorage.setItem("rp_done",JSON.stringify([...doneSet]));
+  addStars(2,"🎉 বাহ! ২টি ⭐ তারা পেলে!");
+  praise(true);confetti(70);renderLessons();
+  $("mDone").textContent="✓ এই পাঠ শেষ হয়েছে";
+ }else toast("এই পাঠ আগেই শেষ করেছো, খুব ভালো! ⭐");
+};
+
+/* ---------- letter games ---------- */
+const BN_LETTERS=[
+ ["অ","অজগর","🐍"],["আ","আম","🥭"],["ই","ইলিশ","🐟"],["ঈ","ঈগল","🦅"],["উ","উট","🐫"],["ঊ","ঊষা","🌅"],
+ ["ঋ","ঋতু","🍂"],["এ","একতারা","🪕"],["ঐ","ঐরাবত","🐘"],["ও","ওল","🥔"],["ঔ","ঔষধ","💊"],
+ ["ক","কলম","🖊️"],["খ","খরগোশ","🐰"],["গ","গরু","🐄"],["ঘ","ঘোড়া","🐴"],["ঙ","ব্যাঙ","🐸"],
+ ["চ","চাঁদ","🌙"],["ছ","ছাতা","☂️"],["জ","জাহাজ","🚢"],["ঝ","ঝরনা","💦"],["ঞ","মিঞা","🧔"],
+ ["ট","টিয়া","🦜"],["ঠ","ঠেলাগাড়ি","🛒"],["ড","ডাব","🥥"],["ঢ","ঢাক","🥁"],["ণ","হরিণ","🦌"],
+ ["ত","তারা","⭐"],["থ","থালা","🍽️"],["দ","দোয়েল","🐦"],["ধ","ধান","🌾"],["ন","নৌকা","⛵"],
+ ["প","পাখি","🕊️"],["ফ","ফুল","🌸"],["ব","বই","📖"],["ভ","ভালুক","🐻"],["ম","মাছ","🐠"],
+ ["য","যমুনা","🏞️"],["র","রেলগাড়ি","🚂"],["ল","লাটিম","🪀"],["শ","শাপলা","🪷"],["ষ","ষাঁড়","🐂"],
+ ["স","সূর্য","☀️"],["হ","হাতি","🐘"],["ড়","বাড়ি","🏠"],["ঢ়","আষাঢ়","🌧️"],["য়","নয়ন","👁️"],
+];
+const EN_WORDS=[["Apple","🍎"],["Ball","⚽"],["Cat","🐱"],["Dog","🐶"],["Elephant","🐘"],["Fish","🐠"],["Goat","🐐"],["Hen","🐔"],["Ice cream","🍦"],["Juice","🧃"],["Kite","🪁"],["Lion","🦁"],["Mango","🥭"],["Nose","👃"],["Orange","🍊"],["Parrot","🦜"],["Queen","👸"],["Rabbit","🐰"],["Sun","☀️"],["Tiger","🐯"],["Umbrella","☂️"],["Van","🚐"],["Watch","⌚"],["Box","📦"],["Yo-yo","🪀"],["Zebra","🦓"]];
+const EN_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((ch,i)=>[ch,EN_WORDS[i][0],EN_WORDS[i][1]]);
+function letterGame(gridId,showId,data,lang,audioFn){
+ const grid=$(gridId),show=$(showId);
+ data.forEach(([glyph,word,emo],i)=>{
+  const b=document.createElement("button");
+  b.className="letter";b.type="button";b.textContent=glyph;
+  b.style.background=COLORS[i%COLORS.length];
+  b.onclick=()=>{
+   grid.querySelectorAll(".letter").forEach(x=>x.classList.remove("pop"));
+   void b.offsetWidth;b.classList.add("pop");
+   show.innerHTML=`<div class="draw-stage">
+     <span class="draw-letter" style="color:${COLORS[i%COLORS.length]}">${glyph}</span>
+     <span class="draw-crayon">🖍️</span>
+     <div class="draw-scene">${emo} 🌸 🌳 🦋</div>
+     <div class="word draw-word"><span class="emo">${emo}</span> ${glyph} — ${word}</div>
+    </div>`;
+   setTimeout(()=>{show.querySelectorAll(".draw-word,.draw-scene").forEach(e=>e.classList.add("show"))},1250);
+   playFile(audioFn(i,glyph),lang==="bn-BD"?glyph+"। "+word:glyph+". "+word,lang);
+  };
+  grid.appendChild(b);
+ });
+}
+letterGame("bnGrid","bnShow",BN_LETTERS,"bn-BD",i=>"audio/bn-"+String(i+1).padStart(2,"0")+".mp3");
+letterGame("enGrid","enShow",EN_LETTERS,"en-US",(i,g)=>"audio/en-"+g.toLowerCase()+".mp3");
+
+/* ---------- counting / add / subtract / shape games ---------- */
+const levelMax=()=>({play:5,nursery:10,class1:10,class2:20,class3:50}[curClass]||10);
+function choiceButtons(el,options,answer,fbEl,rightMsg){
+ el.innerHTML="";
+ options.forEach(o=>{
+  const b=document.createElement("button");
+  b.className="choice";b.type="button";b.textContent=typeof o==="number"?bn(o):o;
+  b.onclick=()=>{
+   el.querySelectorAll("button").forEach(x=>x.disabled=true);
+   if(o===answer){b.classList.add("right");fbEl.textContent=rightMsg||"🎉 ঠিক হয়েছে!";fbEl.style.color="#0d7a4a";addStars(1);praise(true);confetti(36)}
+   else{b.classList.add("wrong");fbEl.textContent="সঠিক উত্তর: "+(typeof answer==="number"?bn(answer):answer);fbEl.style.color="#d64545";praise(false);
+    [...el.children].forEach(x=>{if(x.textContent===(typeof answer==="number"?bn(answer):answer))x.classList.add("right")})}
+  };
+  el.appendChild(b);
+ });
+}
+const COUNT_EMO=["🍎","🍌","⭐","🎈","🐥","🌸","🍓","🐠"];
+function newCount(){
+ const max=Math.min(levelMax(),12),n=rnd(2,max),emo=COUNT_EMO[rnd(0,COUNT_EMO.length-1)];
+ $("countStage").innerHTML=Array.from({length:n},(_,i)=>`<span style="animation-delay:${i*0.09}s">${emo}</span>`).join("");
+ $("countFb").textContent="";
+ const opts=shuffled([...new Set([n,n+1,Math.max(1,n-1),n+2])].slice(0,3));
+ choiceButtons($("countChoices"),opts,n,$("countFb"),"🎉 ঠিক! মোট "+bn(n)+"টি!");
+}
+function newAdd(){
+ const max=levelMax(),a=rnd(1,Math.max(2,Math.floor(max/2))),b=rnd(1,Math.max(2,Math.floor(max/2)));
+ const emo=COUNT_EMO[rnd(0,COUNT_EMO.length-1)];
+ $("addLine").textContent=bn(a)+" + "+bn(b)+" = ?";
+ $("addVisual").textContent=emo.repeat(a)+"  ➕  "+emo.repeat(b);
+ $("addFb").textContent="";
+ const ans=a+b;
+ choiceButtons($("addChoices"),shuffled([ans,ans+1,Math.max(0,ans-1)]),ans,$("addFb"),"🎉 ঠিক! "+bn(a)+" + "+bn(b)+" = "+bn(ans));
+}
+function newSub(){
+ const max=levelMax(),a=rnd(3,max),b=rnd(1,a-1);
+ const emo=COUNT_EMO[rnd(0,COUNT_EMO.length-1)];
+ $("subLine").textContent=bn(a)+" − "+bn(b)+" = ?";
+ $("subVisual").innerHTML=emo.repeat(a-b)+'<span style="opacity:.28">'+emo.repeat(b)+"</span>";
+ $("subFb").textContent="";
+ const ans=a-b;
+ choiceButtons($("subChoices"),shuffled([ans,ans+1,Math.max(0,ans-1)]),ans,$("subFb"),"🎉 ঠিক! "+bn(a)+" − "+bn(b)+" = "+bn(ans));
+}
+const SHAPES=[["গোল","🔴"],["ত্রিভুজ","🔺"],["বর্গ","🟦"],["তারা","⭐"],["হৃদয়","❤️"],["চাঁদ","🌙"]];
+const COLOURS=[["লাল","🔴"],["নীল","🔵"],["সবুজ","🟢"],["হলুদ","🟡"],["বেগুনি","🟣"],["কমলা","🟠"]];
+function newShape(){
+ const useColour=Math.random()<0.5;
+ const pool=useColour?COLOURS:SHAPES;
+ const picks=shuffled(pool).slice(0,3);
+ const ans=picks[rnd(0,2)];
+ $("shapeStage").innerHTML=`<span>${ans[1]}</span>`;
+ $("shapeQ").textContent=useColour?"এটা কোন রং?":"এটা কোন আকার?";
+ $("shapeFb").textContent="";
+ choiceButtons($("shapeChoices"),picks.map(p=>p[0]),ans[0],$("shapeFb"),"🎉 ঠিক! এটা "+ans[0]+"!");
+}
+$("countNew").onclick=newCount;$("addNew").onclick=newAdd;
+$("subNew").onclick=newSub;$("shapeNew").onclick=newShape;
+
+/* ---------- quiz (per class) ---------- */
+const QUIZ_BANK={
+play:[
+ ["🍎 এটা কোন রং?",["লাল","নীল","সবুজ"],0],
+ ["⭐⭐⭐ কয়টি তারা?",["২","৩","৫"],1],
+ ["🐶 কুকুর কীভাবে ডাকে?",["মিউ","ঘেউ ঘেউ","হাম্বা"],1],
+ ["🔴 এটা কোন আকার?",["গোল","ত্রিভুজ","বর্গ"],0],
+ ["🍌🍌 কয়টি কলা?",["১","২","৪"],1],
+ ["☀️ দিনে আকাশে কী ওঠে?",["চাঁদ","সূর্য","তারা"],1],
+ ["🐱 বিড়াল কীভাবে ডাকে?",["মিউ মিউ","ঘেউ","কা কা"],0],
+ ["🎈🎈🎈🎈 কয়টি বেলুন?",["৩","৪","৬"],1],
+ ["🟢 এটা কোন রং?",["হলুদ","সবুজ","লাল"],1],
+ ["🐠 মাছ কোথায় থাকে?",["গাছে","পানিতে","আকাশে"],1],
+ ["🌙 রাতে আকাশে কী দেখা যায়?",["চাঁদ","রংধনু","ঘুড়ি"],0],
+ ["🍎 আপেল খেতে কেমন?",["মিষ্টি","ঝাল","তিতা"],0],
+],
+nursery:[
+ ["‘অ’ দিয়ে কোন শব্দ?",["আম","অজগর","ইলিশ"],1],
+ ["১, ২, ৩, তারপর কত?",["৫","৪","৬"],1],
+ ["🔺 এটা কোন আকার?",["গোল","বর্গ","ত্রিভুজ"],2],
+ ["‘A’ দিয়ে কোন শব্দ?",["Ball","Apple","Cat"],1],
+ ["🍓🍓🍓🍓🍓 কয়টি?",["৪","৫","৭"],1],
+ ["আমাদের জাতীয় ফল কোনটি?",["আম","কাঁঠাল","লিচু"],1],
+ ["‘ক’ দিয়ে কোন শব্দ?",["কলম","খরগোশ","গরু"],0],
+ ["সপ্তাহে কয় দিন?",["৫","৬","৭"],2],
+ ["🟦 এটা কোন আকার?",["বর্গ","গোল","তারা"],0],
+ ["দোয়েল কোন ধরনের প্রাণী?",["মাছ","পাখি","পতঙ্গ"],1],
+ ["২ + ১ = কত?",["২","৩","৪"],1],
+ ["রংধনুতে কয়টি রং?",["৫","৭","৯"],1],
+],
+class1:[
+ ["‘আ’ দিয়ে কোন শব্দ?",["অজগর","আম","ঈগল"],1],
+ ["৫ + ৩ = কত?",["৭","৮","৯"],1],
+ ["১০ − ৪ = কত?",["৫","৬","৭"],1],
+ ["‘B’ দিয়ে কোন শব্দ?",["Apple","Ball","Cat"],1],
+ ["স্বরবর্ণ কয়টি?",["১০","১১","১২"],1],
+ ["আমাদের দেশের নাম কী?",["বাংলাদেশ","ভারত","নেপাল"],0],
+ ["৭-এর পরের সংখ্যা কোনটি?",["৬","৮","৯"],1],
+ ["বাঘ ও রাখাল — এটা কী?",["ছড়া","গল্প","গান"],1],
+ ["৩ + ৩ + ৩ = কত?",["৬","৯","১২"],1],
+ ["‘Good morning’ মানে কী?",["শুভ রাত্রি","শুভ সকাল","বিদায়"],1],
+ ["১ টাকায় কয় পয়সা?",["৫০","১০০","১০"],1],
+ ["কোনটি বড়ো?",["৯","১৫","১২"],1],
+],
+class2:[
+ ["১২ + ৮ = কত?",["১৮","২০","২২"],1],
+ ["সিংহ আর ইঁদুরের গল্পে ইঁদুর কী করেছিল?",["পালিয়েছিল","সিংহকে সাহায্য করেছিল","ঘুমিয়েছিল"],1],
+ ["৩ × ৪ = কত?",["৭","১২","১৪"],1],
+ ["সপ্তাহের প্রথম দিন কোনটি?",["শনিবার","রবিবার","সোমবার"],0],
+ ["‘Thank you’ মানে কী?",["ধন্যবাদ","দুঃখিত","বিদায়"],0],
+ ["২৫ − ৯ = কত?",["১৪","১৬","১৮"],1],
+ ["ছয় ঋতুর একটি কোনটি?",["বর্ষা","দিন","রাত"],0],
+ ["৪৫-এ দশক কয়টি?",["৪","৫","৯"],0],
+ ["প্রজাপতি কোন ধরনের প্রাণী?",["পাখি","পতঙ্গ","মাছ"],1],
+ ["একুশে ফেব্রুয়ারি কী দিবস?",["বিজয় দিবস","মাতৃভাষা দিবস","স্বাধীনতা দিবস"],1],
+ ["১ মিটারে কয় সেন্টিমিটার?",["১০","১০০","১০০০"],1],
+ ["‘Cat’ মানে কী?",["কুকুর","বিড়াল","পাখি"],1],
+],
+class3:[
+ ["৭ × ৮ = কত?",["৫৪","৫৬","৬৪"],1],
+ ["গাছের কোন অংশ খাবার তৈরি করে?",["মূল","পাতা","কাণ্ড"],1],
+ ["বাংলাদেশের জাতীয় পাখি কোনটি?",["কাক","দোয়েল","টিয়া"],1],
+ ["৪৮ ÷ ৬ = কত?",["৬","৮","৯"],1],
+ ["পানির কঠিন রূপ কোনটি?",["বাষ্প","বরফ","বৃষ্টি"],1],
+ ["‘Cleanliness’ মানে কী?",["পরিচ্ছন্নতা","খেলা","ঘুম"],0],
+ ["অর্ধেক মানে কত অংশ?",["১/২","১/৩","১/৪"],0],
+ ["সূর্য আমাদের কী দেয়?",["আলো ও তাপ","বৃষ্টি","বরফ"],0],
+ ["মহাদেশ কয়টি?",["৫","৭","৯"],1],
+ ["১০০০ মিলিলিটারে কত লিটার?",["১","১০","১০০"],0],
+ ["রাষ্ট্রভাষা বাংলা চাই — কোন আন্দোলনের কথা?",["ভাষা আন্দোলন","মুক্তিযুদ্ধ","নববর্ষ"],0],
+ ["কোনটি নবায়নযোগ্য শক্তি?",["সৌরশক্তি","কয়লা","গ্যাস"],0],
+],
+};
+let qOrder=[],qIdx=0,qScore=0;
+function startQuiz(){
+ const bank=QUIZ_BANK[curClass]||QUIZ_BANK.class1;
+ qOrder=shuffled(bank.map((_,i)=>i)).slice(0,10);
+ qIdx=0;qScore=0;
+ $("quizTitle").textContent=classOf().label+" — ১০ প্রশ্নের কুইজ";
+ $("quizScore").textContent="০";$("quizFb").textContent="";
+ showQuestion();
+}
+function showQuestion(){
+ const bank=QUIZ_BANK[curClass]||QUIZ_BANK.class1;
+ const fb=$("quizFb");
+ if(qIdx>=qOrder.length){
+  $("quizStep").textContent="কুইজ শেষ!";
+  $("quizBar").style.width="100%";
+  $("quizQ").textContent="🏆 তুমি "+bn(qScore)+" / "+bn(qOrder.length)+" পেয়েছো!";
+  $("quizChoices").innerHTML="";
+  fb.textContent=qScore>=8?"অসাধারণ! তুমি তো তারকা! ⭐⭐⭐":qScore>=5?"খুব ভালো হয়েছে! ⭐":"আরেকবার চেষ্টা করো, পারবে!";
+  fb.style.color="#7bf1b8";
+  playFile("audio/quiz-done.mp3","অভিনন্দন! কুইজ শেষ হয়েছে!","bn-BD");
+  if(qScore>=5){addStars(2);confetti(110)}
+  return;
+ }
+ const [q,opts,ans]=bank[qOrder[qIdx]];
+ $("quizStep").textContent="প্রশ্ন "+bn(qIdx+1)+" / "+bn(qOrder.length);
+ $("quizBar").style.width=(qIdx/qOrder.length*100)+"%";
+ $("quizQ").textContent=q;
+ const box=$("quizChoices");box.innerHTML="";
+ opts.forEach((o,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";b.type="button";b.textContent=o;b.style.fontSize="27px";
+  b.onclick=()=>{
+   box.querySelectorAll("button").forEach(x=>x.disabled=true);
+   if(i===ans){b.classList.add("right");qScore++;fb.textContent="🎉 ঠিক!";fb.style.color="#7bf1b8";addStars(1);praise(true)}
+   else{b.classList.add("wrong");box.children[ans].classList.add("right");
+    fb.textContent="সঠিক উত্তর: "+opts[ans];fb.style.color="#ffb3b3";praise(false)}
+   $("quizScore").textContent=bn(qScore);
+   setTimeout(()=>{qIdx++;showQuestion()},1800);
+  };
+  box.appendChild(b);
+ });
+}
+$("quizRestart").onclick=startQuiz;
+
+/* ---------- hero / class intro / projector ---------- */
+$("welcomeBtn").onclick=()=>playFile("audio/welcome.mp3","হ্যালো বন্ধু! রঙিন পাঠশালায় স্বাগতম!","bn-BD");
+$("classIntroBtn").onclick=()=>playFile("audio/intro-"+curClass+".mp3",classOf().label+" ক্লাসে স্বাগতম!","bn-BD");
+function toggleProjector(){
+ const on=document.body.classList.toggle("projector");
+ toast(on?"🖥️ প্রজেক্টর মোড চালু — অক্ষর বড় হয়ে গেছে!":"প্রজেক্টর মোড বন্ধ");
+}
+$("projectorBtn").onclick=toggleProjector;
+$("projectorBtn2").onclick=toggleProjector;
+$("fsBtn").onclick=()=>{
+ if(document.fullscreenElement)document.exitFullscreen();
+ else document.documentElement.requestFullscreen().catch(()=>toast("এই ব্রাউজারে পুরো পর্দা হচ্ছে না স্যার"));
+};
+
+/* ---------- init ---------- */
+(function init(){
+ const totalBooks=CLASSES.reduce((a,c)=>a+c.books.length,0);
+ const totalLessons=CLASSES.reduce((a,c)=>a+c.books.reduce((x,b)=>x+b.lessons.length,0),0);
+ $("statClasses").textContent=bn(CLASSES.length);
+ $("statBooks").textContent=bn(totalBooks);
+ $("statLessons").textContent=bn(totalLessons);
+ renderClasses();renderBooks();renderLessons();
+ newCount();newAdd();newSub();newShape();startQuiz();
+ if("speechSynthesis" in window)speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
